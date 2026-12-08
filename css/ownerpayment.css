@@ -1,0 +1,117 @@
+/* Reset and base styles */
+body {
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background-color: #0d47a1;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+/* Navigation styles */
+.container nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.container nav ul li {
+    float: left;
+}
+
+.container nav ul li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.container nav ul li a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+.container nav ul li a.active {
+    background-color: #0d47a1;
+    color: white;
+}
+
+/* Payment form and history styles */
+.payment-form, .payment-history {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.payment-form h2, .payment-history h2 {
+    margin-top: 0;
+}
+
+.payment-form p {
+    color: green;
+}
+
+.payment-form .error {
+    color: red;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+table th {
+    background-color: #0d47a1;
+    color: white;
+}
+
+/* Button styles */
+button, .header-buttons a {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #1565c0;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover, .header-buttons a:hover {
+    background-color: #0d47a1;
+}
+
+/* Responsive styles */
+@media screen and (max-width: 600px) {
+    .container {
+        width: 100%;
+    }
+}

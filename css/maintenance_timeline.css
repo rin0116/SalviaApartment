@@ -1,0 +1,166 @@
+.mt-timeline {
+    margin: 16px 0 4px;
+    font-family: 'Roboto', Arial, sans-serif;
+    color: #1f2d3d;
+}
+
+.mt-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.mt-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #eef2f7;
+    color: #7b8794;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid #dbe2ea;
+}
+
+.mt-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #c8d2dd;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.mt-step.is-done {
+    background: #e3f2fd;
+    color: #0d47a1;
+    border-color: #90caf9;
+}
+
+.mt-step.is-done .mt-dot {
+    background: #1565c0;
+}
+
+.mt-step.is-active {
+    background: #1565c0;
+    color: #ffffff;
+    border-color: #0d47a1;
+    box-shadow: 0 4px 12px rgba(21, 101, 192, 0.25);
+}
+
+.mt-step.is-active .mt-dot {
+    background: #ffffff;
+    color: #1565c0;
+}
+
+.mt-history {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 3px solid #dbe7f5;
+    margin-left: 10px;
+}
+
+.mt-entry {
+    position: relative;
+    padding: 0 0 18px 22px;
+}
+
+.mt-entry::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 2px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #1565c0;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 2px #cfe0f5;
+}
+
+.mt-entry-assignment::before {
+    background: #6a1b9a;
+    box-shadow: 0 0 0 2px #e6d6f2;
+}
+
+.mt-entry-remark::before {
+    background: #f9a825;
+    box-shadow: 0 0 0 2px #fdecc8;
+}
+
+.mt-entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 0.92rem;
+}
+
+.mt-time {
+    color: #7b8794;
+    font-size: 0.8rem;
+    margin-left: auto;
+}
+
+.mt-remarks {
+    margin: 4px 0 4px;
+    color: #33475b;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.mt-actor {
+    color: #7b8794;
+    font-size: 0.8rem;
+}
+
+.mt-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    background: #eceff3;
+    color: #52616f;
+}
+
+.mt-badge-pending {
+    background: #eceff3;
+    color: #52616f;
+}
+
+.mt-badge-assigned {
+    background: #e3f2fd;
+    color: #0d47a1;
+}
+
+.mt-badge-in-progress {
+    background: #fff4d6;
+    color: #8a5a00;
+}
+
+.mt-badge-completed {
+    background: #e3f6e8;
+    color: #1b6e37;
+}
+
+@media (max-width: 640px) {
+    .mt-steps {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mt-time {
+        margin-left: 0;
+    }
+}

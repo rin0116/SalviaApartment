@@ -1,0 +1,35 @@
+@media print {
+    body * {
+   
+    }
+    .printable-table, .printable-table * {
+        visibility: visible;
+    }
+    .printable-table {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+    .printable-table table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    .printable-table table th, .printable-table table td {
+        padding: 8px;
+        text-align: left;
+        border: 1px solid #ddd;
+    }
+    .printable-table table th {
+        background-color: #1565c0;
+        color: white;
+    }
+    .printable-table h3 {
+        margin-top: 20px;
+        font-size: 1.2em;
+    }
+    .printable-table .print-button {
+        display: none;
+    }
+}

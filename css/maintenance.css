@@ -1,0 +1,122 @@
+/* Base styles */
+body {
+    background-color: #0d0d0d; /* Dark background */
+    color: #f0f0f0; /* Light text color */
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header, footer {
+    text-align: center;
+    background: #121212; /* Dark header and footer background */
+    padding: 20px 0;
+}
+
+header h1, footer p {
+    margin: 0;
+    color: #f0f0f0; /* Light text color */
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+header nav ul li {
+    display: inline;
+    margin: 0 10px;
+}
+
+header nav ul li a {
+    color: #66fcf1; /* Light accent color */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+h2 {
+    color: #66fcf1; /* Light accent color */
+    text-align: center;
+    margin-top: 20px;
+}
+
+form {
+    width: 100%;
+    background: #1f1f1f; /* Dark form background */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, background 0.3s ease; /* Animation transitions */
+}
+
+form:hover {
+    transform: translateY(-5px); /* Move form up on hover */
+    background: #292929; /* Darken background on hover */
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #f0f0f0; /* Light text color */
+    font-size: 0.9rem;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background: #333; /* Dark input background */
+    color: #f0f0f0; /* Light text color */
+    font-size: 0.9rem;
+}
+
+.form-group input[type="submit"] {
+    background: #66fcf1; /* Light accent color */
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    transition: background-color 0.3s ease;
+}
+
+.form-group input[type="submit"]:hover {
+    background: #45a29e; /* Darker accent color on hover */
+}
+
+.message {
+    text-align: center;
+    margin-top: 20px;
+    color: #f0f0f0; /* Light text color */
+    font-size: 0.9rem;
+}
+
+.success {
+    color: #4caf50; /* Success message color */
+}
+
+.error {
+    color: #f44336; /* Error message color */
+}

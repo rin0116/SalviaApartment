@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart.js Example</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <canvas id="totalSubmissionsChart" width="400" height="200"></canvas>
+    <canvas id="approvedPercentageChart" width="400" height="200"></canvas>
+    <canvas id="rejectedPercentageChart" width="400" height="200"></canvas>
+
+    <script>
+        const ctx1 = document.getElementById('totalSubmissionsChart').getContext('2d');
+        const totalSubmissionsChart = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['January 2024', 'February 2024', 'March 2024', 'April 2024', 'May 2024', 'June 2024', 'July 2024'],
+                datasets: [{
+                    label: 'Total Submissions',
+                    data: [7, 3, 10, 20, 34, 14, 6],
+                    backgroundColor: 'blue',
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const ctx2 = document.getElementById('approvedPercentageChart').getContext('2d');
+        const approvedPercentageChart = new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['January 2024', 'February 2024', 'March 2024', 'April 2024', 'May 2024', 'June 2024', 'July 2024'],
+                datasets: [{
+                    label: 'Approved Percentage',
+                    data: [0, 0, 0, 0, 5.88, 7.14, 0], // Calculated percentages
+                    backgroundColor: 'green',
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const ctx3 = document.getElementById('rejectedPercentageChart').getContext('2d');
+        const rejectedPercentageChart = new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: ['January 2024', 'February 2024', 'March 2024', 'April 2024', 'May 2024', 'June 2024', 'July 2024'],
+                datasets: [{
+                    label: 'Rejected Percentage',
+                    data: [14.29, 33.33, 50, 25, 23.53, 7.14, 50], // Calculated percentages
+                    backgroundColor: 'red',
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
