@@ -56,6 +56,7 @@ $pendingPayments = $db->fetchAll(
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Payments - Salvia Apartment Management System</title>
     <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin-pink.css">
     <!-- Your CSS styles -->
     <style>
         body {
@@ -208,12 +209,7 @@ $pendingPayments = $db->fetchAll(
     <!-- Your HTML content -->
     <div class="sidebar">
         <div class="logo">AMS Admin Page</div>
-        <a href="parking_bookings.php">View Parking Bookings</a>
-        <a href="owner_payments.php">View Owner Payments</a>
-        <a href="maintenance_reports.php">View Maintenance Reports</a>
-        <a href="owner_management.php">Manage Owners</a>
-        <a href="update_notices.php">Manage Notices</a>
-        <a href="logout.php">Logout</a>
+        <?php require __DIR__ . '/app/Views/admin/sidebar.php'; ?>
     </div>
 
     <main>

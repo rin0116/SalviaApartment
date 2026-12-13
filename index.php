@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Salvia Apartment Management System</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="css/stysle.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
         body {
             font-family: "Times New Roman", Times, serif;

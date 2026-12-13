@@ -1,9 +1,12 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/config/bootstrap.php';
 
 Auth::requireRole('staff', 'login.php');
 
 $db = Database::getInstance();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    Csrf::requireValid();
+}
 
 Validator::reset();
 $dateFilter = Validator::date($_POST['filter_date'] ?? date('Y-m-d'), 'Filter date');
@@ -30,264 +33,112 @@ $bookings = $db->fetchAll(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Parking Bookings - Salvia Apartment Management System</title>
-    <link rel="stylesheet" href="css/staff.css">
+    <link rel="stylesheet" href="css/notifications.css">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: url('img/apartment3.jpg') no-repeat center center fixed;
-            background-size: cover;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            color:  #000000;
-        }
-
-        header {
-            background-color: #886238;
-            color: #fff;
-            padding: 10px 0;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0;
-        }
-
-        nav {
-            background-color: #c1a98f;
-            color: #fff;
-            padding: 10px;
-            text-align: center;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none; /* Remove underline */
-            margin: 0 15px;
-            transition: background-color 0.3s;
-            padding: 5px 10px;
-        }
-
-        nav a:hover {
-            background-color: #886238;
-        }
-
-        .content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            flex-grow: 1;
-            overflow-y: auto;
-        }
-        
-        .content h2 {
-            font-size: 2em;
-            margin-bottom: 10px;
-            color:  #ffffff
-        }
-
-        .box {
-            background-color: #ffdeb9;
-            border-radius: 10px;
-            box-shadow: 20px 14px 8px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-            padding: 20px;
-            width: 300px; /* Fixed width */
-            height: 200px; /* Fixed height */
-            text-align: left;
-            transition: transform 0.3s, box-shadow 0.3s;
-            color:  #000
-        }
-
-        .box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .box h3 {
-            margin-top: 0;
-        }
-
-        .box p {
-            margin: 0;
-        }
-
-        footer {
-            background-color: #886238;
-            color: #fff;
-            text-align: center;
-            padding: 10px 0;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            display: flex;
-			flex-direction: column;
-            align-items: flex-start;
-        }
-        main {
-            margin-left: 250px; /* Adjusted to accommodate sidebar */
-            padding: 20px;
-            width: 70%;
-            background-color: #c1a98f;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            border-radius: 5px;
-            margin-top: 20px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        table th, table td {
-            padding: 12px;
-            text-align: left;
-            border: 1px solid #000;
-            background-color: #f3be83;
-        }
-        table th {
-            background-color: #432e17;
-            color: white;
-        }
-        footer p {
-            margin: 0;
-        }
-        .print-button {
-            margin-top: 20px;
-            text-align: center;
-        }
-        .print-button button {
-            padding: 10px 20px;
-            background-color: #432e17;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .print-button button:hover {
-            background-color: #0d47a1;
-        }
-        .date-filter {
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        .date-filter input[type="date"] {
-            padding: 8px 12px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            font-size: 14px;
-        }
-        .date-filter button {
-            padding: 8px 16px;
-            margin-left: 10px;
-            background-color: #432e17;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        .date-filter button:hover {
-            background-color: #0d47a1;
-        }
-
-        /* Print-specific styles */
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            .printable-table, .printable-table * {
-                visibility: visible;
-            }
-            .printable-table {
-                position: absolute;
-                left: 0;
-                top: 0;
-            }
-            .print-button {
-                display: none; /* Hide the print button in print view */
-            }
-        }
+        :root{--primary:#1565c0;--primary-dark:#0d47a1;--bg:#eef4fb;--card:#fff;--text:#1f2937;--muted:#607082;--line:#dbe6f2;}
+        *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        .topbar{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;box-shadow:0 4px 18px rgba(13,71,161,.18)}
+        .topbar-inner{max-width:1150px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+        .brand{font-size:1.25rem;font-weight:700} .brand small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:3px}
+        .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+        .btn{display:inline-block;border-radius:10px;padding:10px 14px;text-decoration:none;font-weight:700;font-size:14px;border:none;cursor:pointer}
+        .btn-light{background:rgba(255,255,255,.15);color:#fff} .btn-light:hover{background:rgba(255,255,255,.28)}
+        .btn-primary{background:var(--primary);color:#fff} .btn-primary:hover{background:var(--primary-dark)}
+        .wrap{max-width:1150px;margin:0 auto;padding:28px 24px 48px}
+        .eyebrow{color:var(--primary);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+        h1{margin:0 0 4px;color:#123b6d;font-size:28px} .sub{color:var(--muted);margin:0 0 20px}
+        .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 6px 18px rgba(13,71,161,.06)}
+        .toolbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+        .toolbar label{display:block;font-weight:700;font-size:13px;color:#33475b;margin-bottom:6px}
+        input[type="date"]{padding:10px 12px;border:1px solid #c9d9ea;border-radius:9px;font-size:14px;font-family:inherit}
+        input[type="date"]:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.15)}
+        .btn-submit{background:var(--primary);color:#fff;padding:10px 18px;border:none;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer}
+        .btn-submit:hover{background:var(--primary-dark)}
+        .table-wrap{overflow-x:auto;margin-top:15px}
+        table{width:100%;border-collapse:collapse;font-size:14px}
+        th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+        th{background:#f2f7fd;color:#123b6d;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+        tr:hover td{background:#f8fbff}
+        .section-title{margin:0 0 6px;color:#123b6d;font-size:16px}
+        .empty{background:#f8fbff;border:1px dashed #c9d9ea;border-radius:10px;padding:16px;color:var(--muted);margin-top:15px}
+        .print-button{margin-top:18px}
+        .print-button button{background:#e8f1fb;color:var(--primary);border:none;padding:10px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+        .print-button button:hover{background:#d7e8fb}
+        @media print{body *{visibility:hidden}.printable-table,.printable-table *{visibility:visible}.printable-table{position:absolute;left:0;top:0}.topbar,.toolbar,.print-button,.no-print{display:none}}
+        @media (max-width:700px){.topbar-inner,.wrap{padding-left:16px;padding-right:16px}h1{font-size:24px}}
     </style>
 </head>
 <body>
-<header>
-        <h1>AMS Staff Page</h1>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">Salvia Apartment<small>Staff Portal</small></div>
+            <div class="actions">
+                <?php require __DIR__ . '/app/Views/notifications/bell.php'; ?>
+                <a class="btn btn-light" href="staff_dashboard.php">Dashboard</a>
+                <a class="btn btn-light" href="logout.php">Logout</a>
+            </div>
+        </div>
     </header>
-    <nav>
-        <a href="staff_dashboard.php">Dashboard</a>
-        <a href="parking_staff.php">View Parking Bookings</a>
-        <a href="maintenance_staff.php">View Maintenance Reports</a>
-        <a href="edit_profile_staff.php">Edit Profile</a>
-        <a href="logout.php">Logout</a>
-    </nav>
-    <main>
-        <div class="container">
-            <h2>All Parking Bookings</h2>
 
-            <!-- Date filter form -->
-            <div class="date-filter">
-                <form method="post">
-                    <label for="filter_date">Filter by Date:</label>
-                    <input type="date" id="filter_date" name="filter_date" value="<?php echo Response::e($dateFilter); ?>">
-                    <button type="submit">Filter</button>
+    <main class="wrap">
+        <div class="eyebrow">Staff · Parking</div>
+        <h1>All Parking Bookings</h1>
+        <p class="sub">Filter visitor parking records by date and print the daily schedule.</p>
+
+        <section class="card">
+            <div class="toolbar no-print">
+                <form method="post" style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+                    <?php echo Csrf::field(); ?>
+                    <div>
+                        <label for="filter_date">Filter by Date</label>
+                        <input type="date" id="filter_date" name="filter_date" value="<?php echo Response::e($dateFilter); ?>">
+                    </div>
+                    <button type="submit" class="btn-submit">Filter</button>
                 </form>
             </div>
 
             <?php if ($bookings): ?>
                 <div class="printable-table">
-                    <h3>Parking Bookings for Date: <?php echo Response::e($dateFilter); ?></h3>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Booking ID</th>
-                                <th>Parking Space Lot</th>
-                                <th>Start Date</th>
-                                <th>End Date</th>
-                                <th>Visitor Name</th>
-                                <th>Owner Name</th>
-                                <th>Car Plate</th>
-                                <th>Car Model</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($bookings as $row): ?>
+                    <h2 class="section-title">Parking Bookings for <?php echo Response::e($dateFilter); ?></h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
                                 <tr>
-                                    <td><?php echo Response::e($row['id']); ?></td>
-                                    <td><?php echo Response::e($row['parking_space_id']); ?></td>
-                                    <td><?php echo Response::e($row['start_date']); ?></td>
-                                    <td><?php echo Response::e($row['end_date']); ?></td>
-                                    <td><?php echo Response::e($row['visitor_name']); ?></td>
-                                    <td><?php echo Response::e($row['owner_full_name'] ?? '-'); ?></td>
-                                    <td><?php echo Response::e($row['car_plate']); ?></td>
-                                    <td><?php echo Response::e($row['car_model']); ?></td>
+                                    <th>Booking ID</th>
+                                    <th>Parking Space Lot</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Visitor Name</th>
+                                    <th>Owner Name</th>
+                                    <th>Car Plate</th>
+                                    <th>Car Model</th>
                                 </tr>
-                            <?php endforeach; ?>
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($bookings as $row): ?>
+                                    <tr>
+                                        <td><?php echo Response::e($row['id']); ?></td>
+                                        <td><?php echo Response::e($row['parking_space_id']); ?></td>
+                                        <td><?php echo Response::e($row['start_date']); ?></td>
+                                        <td><?php echo Response::e($row['end_date']); ?></td>
+                                        <td><?php echo Response::e($row['visitor_name']); ?></td>
+                                        <td><?php echo Response::e($row['owner_full_name'] ?? '-'); ?></td>
+                                        <td><?php echo Response::e($row['car_plate']); ?></td>
+                                        <td><?php echo Response::e($row['car_model']); ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             <?php else: ?>
-                <h3>No parking bookings found for Date: <?php echo Response::e($dateFilter); ?></h3>
+                <div class="empty">No parking bookings found for <?php echo Response::e($dateFilter); ?>.</div>
             <?php endif; ?>
 
-            <!-- Print button -->
-            <div class="print-button">
+            <div class="print-button no-print">
                 <button onclick="window.print()">Print Table</button>
             </div>
-        </div>
+        </section>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Salvia Apartments. All rights reserved.</p>
-        </div>
-    </footer>
 </body>
 </html>

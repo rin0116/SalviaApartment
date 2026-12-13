@@ -14,6 +14,7 @@ $bookings = $db->fetchAll('SELECT id, visitor_name, parking_space_id, start_date
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Bookings - Salvia Apartment Management System</title>
     <link rel="stylesheet" href="css/admin.css"> <!-- Replace with your CSS file -->
+    <link rel="stylesheet" href="css/admin-pink.css">
     <style>
     body {
             font-family: Arial, sans-serif;
@@ -171,9 +172,7 @@ $bookings = $db->fetchAll('SELECT id, visitor_name, parking_space_id, start_date
 <body>
     <div class="sidebar">
         <div class="logo">AMS Admin Page</div>
-        <a href="dashboard.php">Dashboard</a>
-        <a href="parking_bookings.php" >Manage Bookings</a>
-        <a href="logout.php">Logout</a>
+        <?php require __DIR__ . '/app/Views/admin/sidebar.php'; ?>
     </div>
 
     <main>

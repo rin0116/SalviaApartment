@@ -62,6 +62,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Owners - Salvia Management System 2.0</title>
     <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin-pink.css">
     <style>
         body { font-family: Arial, sans-serif; margin: 0; color: #263238; background: #f4f6f8; }
         .sidebar { width: 250px; position: fixed; inset: 0 auto 0 0; background: #1565c0; padding-top: 20px; }
@@ -93,14 +94,7 @@ try {
 <body>
 <div class="sidebar">
     <div class="logo">SALVIA 2.0 Admin</div>
-    <a href="dashboard.php">Dashboard</a>
-    <a href="parking_bookings.php">View Parking Bookings</a>
-    <a href="owner_payments.php">View Owner Payments</a>
-    <a href="owner_management.php" class="active">Manage Owners</a>
-    <a href="staff_management.php">Manage Staff</a>
-    <a href="maintenance_reports.php">Maintenance Reports</a>
-    <a href="update_notices.php">Manage Notices</a>
-    <a href="logout.php">Logout</a>
+    <?php require __DIR__ . '/app/Views/admin/sidebar.php'; ?>
 </div>
 
 <div class="content">

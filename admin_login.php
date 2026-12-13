@@ -28,171 +28,75 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login - Salvia Apartment Management System</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* Resetting default browser styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
-        }
-
-        body {
-            background-color: #121212;
-            color: #f0f0f0;
-            margin: 0;
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header, footer {
-            text-align: center;
-            background: #1c1c1c;
-            padding: 20px 0;
-        }
-
-        header h1, footer p {
-            margin: 0;
-        }
-
-        header nav ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        header nav ul li {
-            display: inline;
-            margin: 0 10px;
-        }
-
-        header nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        main {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-grow: 1;
-        }
-
-        .login-form {
-            width: 100%;
-            max-width: 400px;
-            padding: 20px;
-            background: #1c1c1c;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        }
-
-        .login-form h2 {
-            margin-bottom: 20px;
-            color: #82b1ff;
-            text-align: center;
-        }
-
-        .error {
-            color: #e57373;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-            color: #b0bec5;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #37474f;
-            border-radius: 5px;
-            font-size: 1rem;
-            background: #2c2c2c;
-            color: #fff;
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 10px;
-            background: #0d47a1;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            font-size: 1rem;
-            cursor: pointer;
-            text-align: center;
-            transition: background 0.3s ease;
-        }
-
-        .btn:hover {
-            background: #1565c0;
-        }
+        :root{--primary:#1565c0;--primary-dark:#0d47a1;}
+        *{box-sizing:border-box}
+        body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Arial,sans-serif;background:linear-gradient(135deg,#0d47a1,#1565c0 55%,#42a5f5);color:#1f2937}
+        header{padding:22px 24px}
+        .header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .brand{color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none}
+        .home-link{color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.15);padding:9px 15px;border-radius:999px}
+        .home-link:hover{background:rgba(255,255,255,.28)}
+        main{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 24px 60px}
+        .login-card{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:34px 32px;box-shadow:0 24px 60px rgba(13,71,161,.35)}
+        .login-icon{width:54px;height:54px;border-radius:14px;background:#e8f1fb;color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+        .login-card h2{margin:0 0 6px;color:#123b6d;font-size:24px}
+        .login-card .lead{margin:0 0 22px;color:#607082;font-size:14px}
+        .error{background:#fdecea;color:#b3261e;border-left:4px solid #b3261e;border-radius:8px;padding:10px 13px;margin:0 0 16px;font-size:14px}
+        .form-group{margin-bottom:16px}
+        label{display:block;font-size:13px;font-weight:700;color:#33475b;margin-bottom:6px}
+        input[type="text"],input[type="password"]{width:100%;padding:11px 13px;border:1px solid #c9d9ea;border-radius:10px;font-size:14px;font-family:inherit}
+        input[type="text"]:focus,input[type="password"]:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,101,192,.15)}
+        .btn{width:100%;background:var(--primary);color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s}
+        .btn:hover{background:var(--primary-dark)}
+        .helper{margin-top:16px;font-size:13px;color:#607082;text-align:center}
+        footer{color:rgba(255,255,255,.8);text-align:center;padding:18px;font-size:13px}
+        @media (max-width:480px){.login-card{padding:26px 22px}}
     </style>
 </head>
 <body>
-    <header style="background-color: #0d47a1;">
-    <div class="container">
-        <h1 style="color: white;">Salvia Apartment Management System</h1>
-        <nav>
-            <ul>
-                <li><a href="index.php" style="color: white;">Home</a></li>
-                <li><a href="admin_login.php" style="color: white;">Admin Login</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.php">Salvia Apartment</a>
+            <a class="home-link" href="index.php"><i class="fas fa-house"></i> Home</a>
+        </div>
+    </header>
 
     <main>
-        <div class="login-form">
+        <div class="login-card">
+            <div class="login-icon"><i class="fas fa-user-shield"></i></div>
             <h2>Admin Login</h2>
+            <p class="lead">Secure access to the administration console.</p>
+
             <?php if ($error !== ''): ?>
                 <p class="error"><?php echo Response::e($error); ?></p>
             <?php endif; ?>
+
             <form action="admin_login.php" method="POST">
                 <?php echo Csrf::field(); ?>
                 <div class="form-group">
-                     <label for="username">Username:</label>
-                        <input type="text" id="username" name="username" required>
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
                 </div>
                 <div class="form-group">
-                    <label for="password">Password:</label>
+                    <label for="password">Password</label>
                     <input type="password" id="password" name="password" required>
                 </div>
                 <button type="submit" class="btn">Login</button>
             </form>
+            <p class="helper">Owners should use the resident login page.</p>
         </div>
     </main>
+
     <footer>
-        <div class="container">
-            <p>&copy; 2024 Salvia Apartments. All rights reserved.</p>
-        </div>
+        <p>&copy; 2024 Salvia Apartments. All rights reserved.</p>
     </footer>
 </body>
 </html>

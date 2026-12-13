@@ -78,6 +78,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Notices - Admin Panel</title>
     <link rel="stylesheet" href="css/admins.css">
+    <link rel="stylesheet" href="css/admin-pink.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -252,13 +253,7 @@ try {
 <body>
 <div class="sidebar">
         <div class="logo">AMS Admin Page</div>
-        <a href="dashboard.php">Dashboard</a>
-        <a href="parking_bookings.php">View Parking Bookings</a>
-        <a href="owner_payments.php">View Owner Payments</a>
-        <a href="owner_management.php">Manage Owners</a>
-        <a href="update_notices.php">Manage Notices</a>
-        <a href="staff_management.php">Manage Staff</a>
-        <a href="logout.php">Logout</a>
+        <?php require __DIR__ . '/app/Views/admin/sidebar.php'; ?>
     </div>
 
     <div class="container">

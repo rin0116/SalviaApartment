@@ -23,18 +23,23 @@ final class MailService
     {
         return $this->config['host'] !== ''
             && $this->config['username'] !== ''
-            && $this->config['password'] !== ''
-            && $this->config['from_email'] !== '';
+            && $this->config['password'] !== '';
+    }
+
+    private function fromEmail()
+    {
+        return $this->config['from_email'] !== '' ? $this->config['from_email'] : $this->config['username'];
     }
 
     public function send($to, $name, $subject, $body, $attachment = null)
     {
-        if (!$this->isConfigured()) {
-            throw new RuntimeException('Email is not configured.');
-        }
-
         if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
             throw new InvalidArgumentException('Invalid recipient email address.');
+        }
+
+        if (!$this->isConfigured()) {
+            $this->writeToLog($to, $name, $subject, $body, $attachment);
+            return true;
         }
 
         $mail = new PHPMailer(true);
@@ -45,9 +50,10 @@ final class MailService
         $mail->Password = $this->config['password'];
         $mail->Port = $this->config['port'];
         $mail->SMTPSecure = $this->encryption();
-        $mail->setFrom($this->config['from_email'], $this->config['from_name']);
+        $mail->setFrom($this->fromEmail(), $this->config['from_name']);
         $mail->addAddress($to, $name);
         $mail->isHTML(true);
+        $mail->CharSet = 'UTF-8';
         $mail->Subject = $subject;
         $mail->Body = $body;
         $mail->SMTPDebug = 0;
@@ -59,6 +65,30 @@ final class MailService
         $mail->send();
 
         return true;
+    }
+
+    private function writeToLog($to, $name, $subject, $body, $attachment)
+    {
+        $dir = dirname(dirname(__DIR__)) . '/storage';
+
+        if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new RuntimeException('Email is not configured and the mail log could not be written.');
+        }
+
+        $entry = '[' . date('c') . ']' . PHP_EOL
+            . 'To: ' . preg_replace('/[\r\n]+/', ' ', (string) $to) . ' (' . preg_replace('/[\r\n]+/', ' ', (string) $name) . ')' . PHP_EOL
+            . 'Subject: ' . preg_replace('/[\r\n]+/', ' ', (string) $subject) . PHP_EOL
+            . 'Body: ' . trim(preg_replace('/\s+/', ' ', strip_tags((string) $body))) . PHP_EOL;
+
+        if ($attachment !== null && $attachment !== '') {
+            $entry .= 'Attachment: ' . $attachment . PHP_EOL;
+        }
+
+        $entry .= '---' . PHP_EOL;
+
+        if (@file_put_contents($dir . '/mail.log', $entry, FILE_APPEND | LOCK_EX) === false) {
+            throw new RuntimeException('Email is not configured and the mail log could not be written.');
+        }
     }
 
     private function encryption()

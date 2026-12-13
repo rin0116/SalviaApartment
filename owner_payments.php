@@ -145,189 +145,71 @@ $ownersPaid = $db->fetchAll(
 $flashes = Response::consumeFlashes();
 ?>
 
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Owner Payments - Salvia Apartment Management System</title>
-    <link rel="stylesheet" href="css/admin.css">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: url('img/apartment2.jpg') no-repeat center center fixed;
-            background-size: cover;
-            margin: 0;
-            display: flex;
-            height: 100vh;
-            color: #e9599a;
-            backdrop-filter: blur(4px); 
-        }
-
-        .container {
-            max-width: 800px; 
-            margin: 0 auto;
-            padding: 20px; 
-        }
-
-        header { 
-            background-color: #0d47a1; 
-            color: white; 
-            padding: 10px 0; 
-            text-align: center; 
-        }
-
-        header h1 { 
-            margin: 0; 
-        }
-
-        .owner-payments { 
-            background-color: #fff; 
-            padding: 20px; 
-            border-radius: 5px; 
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
-            margin-top: 20px; 
-        }
-
-        .owner-payments h2 { 
-            margin-top: 0; 
-        }
-
-        table { 
-            width: 100%;
-            border-collapse: collapse; 
-        }
-
-        table th, table td { 
-            border: 1px solid #ddd; 
-            padding: 8px; 
-            text-align: left; 
-        }
-
-        table th { 
-            background-color: #e9599a; 
-            color: white; 
-        }
-        
-        .sidebar {
-            width: 250px;
-            background-color: #e9599a;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            position: fixed;
-            height: 100%;
-            padding-top: 20px;
-        }
-
-        .sidebar a {
-            color: #fff;
-            text-decoration: none;
-            padding: 15px 20px;
-            display: block;
-            transition: background-color 0.3s;
-        }
-
-        .sidebar a:hover {
-            background-color: #f5e5ab;
-        }
-
-        .sidebar .logo {
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 1.5em;
-            font-weight: bold;
-        }
-
-        main {
-            margin-left: 250px;
-            padding: 20px;
-            width: calc(100% - 250px);
-            background-color: #ebe0ba00;
-        }
-
-        header {
-            background-color: #0d47a1;
-            color: #fff;
-            padding: 10px 0;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        header h1 {
-            margin: 0;
-        }
-
-        .content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        
-        .content h2 {
-            font-size: 2em;
-            margin-bottom: 10px;
-            color: #ffe37f;
-        }
-
-        .box {
-            background-color: #f5e5ab;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-            padding: 20px;
-            width: 50%;
-            text-align: left;
-        }
-
-        .box h3 {
-            margin-top: 0;
-            color: #e9599a;
-        }
-
-        .box p {
-            margin: 0;
-        }
-
-        footer {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 10px 0;
-            position: fixed;
-            bottom: 0;
-            width: calc(100% - 250px);
-            left: 250px;
-        }
-
-        
+        :root{--pink:#e9599a;--pink-dark:#c2185b;--pink-deep:#ad1457;--pink-bg:#fdf1f6;--pink-line:#f3c3d8;--pink-soft:#fce4ef;--cream:#f5e5ab;--ink:#3d2430;--muted:#96607a;}
+        *{box-sizing:border-box}
+        body{margin:0;font-family:Arial,sans-serif;background:var(--pink-bg);color:var(--ink);min-height:100vh;display:flex}
+        .sidebar{width:250px;flex:0 0 250px;background:linear-gradient(180deg,var(--pink-dark),var(--pink));color:#fff;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;padding:22px 0;overflow-y:auto;box-shadow:2px 0 18px rgba(194,24,91,.22)}
+        .sidebar .logo{text-align:center;font-size:1.25rem;font-weight:700;padding:0 14px 18px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.25)}
+        .sidebar a{color:#fff;text-decoration:none;padding:12px 22px;display:block;font-weight:600;font-size:.92rem;border-left:4px solid transparent;transition:background .2s}
+        .sidebar a:hover{background:rgba(255,255,255,.18)}
+        .sidebar a.active{background:rgba(255,255,255,.24);border-left-color:#fff}
+        .main{margin-left:250px;width:calc(100% - 250px);padding:28px 32px 60px}
+        .eyebrow{color:var(--pink);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+        h1{margin:0 0 6px;color:var(--pink-dark);font-size:30px}
+        .sub{color:var(--muted);margin:0 0 22px}
+        .flash{background:var(--pink-soft);color:var(--pink-deep);border-left:4px solid var(--pink);border-radius:9px;padding:12px 15px;margin-bottom:14px;font-weight:600}
+        .flash.error,.flash.error p{color:#b3261e;background:#fdecea;border-left-color:#b3261e}
+        .card{background:#fff;border:1px solid var(--pink-line);border-radius:16px;box-shadow:0 8px 24px rgba(194,24,91,.10);padding:24px;margin-bottom:22px}
+        .card h2{margin:0 0 16px;color:var(--pink-dark);font-size:20px}
+        .toolbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+        .toolbar label{display:block;font-size:13px;font-weight:700;color:#7a2348;margin-bottom:6px}
+        select{padding:10px 12px;border:1px solid #e9a9c6;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+        select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(233,89,154,.18)}
+        .btn{display:inline-block;background:var(--pink);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+        .btn:hover{background:var(--pink-dark)}
+        .btn-ghost{background:var(--pink-soft);color:var(--pink-deep);border:1px solid var(--pink-line)}
+        .btn-ghost:hover{background:#fbd6e6}
+        .btn-sm{padding:8px 13px;font-size:13px;border-radius:8px}
+        .table-wrap{overflow-x:auto}
+        table{width:100%;border-collapse:collapse;font-size:14px}
+        th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--pink-line);white-space:nowrap}
+        th{background:var(--cream);color:#7a2348;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+        tr:hover td{background:#fff5f9}
+        .empty-row td{text-align:center;color:var(--muted);padding:18px}
+        .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .actions form{margin:0}
+        .card-cta{margin-top:16px}
+        @media (max-width:900px){.sidebar{position:static;width:auto;flex:0 0 auto;flex-direction:row;flex-wrap:wrap;padding:10px}.sidebar .logo{width:100%;border:none;margin:0;padding:8px}.sidebar a{padding:10px 14px;border-left:none;border-radius:8px}body{display:block}.main{margin-left:0;width:auto;padding:20px 16px 48px}}
     </style>
 </head>
 <body>
-    <div class="sidebar">
-        <div class="logo">AMS Admin Page</div>
-        <a href="admin_dashboard.php">Dashboard</a>
-        <a href="parking_bookings.php">View Parking Bookings</a>
-        <a href="maintenance_reports.php">View Maintenance Reports</a>
-        <a href="owner_management.php">Manage Owners</a>
-        <a href="update_notices.php">Manage Notices</a>
-        <a href="logout.php">Logout</a>
-    </div>
+    <aside class="sidebar">
+        <div class="logo">AMS Admin</div>
+        <?php require __DIR__ . '/app/Views/admin/sidebar.php'; ?>
+    </aside>
 
-    <main>
-        <div class="container">
-            <?php foreach ($flashes as $flash): ?>
-                <div class="form-container">
-                    <p class="<?php echo Response::e($flash['type']); ?>"><?php echo Response::e($flash['message']); ?></p>
-                </div>
-            <?php endforeach; ?>
+    <main class="main">
+        <?php foreach ($flashes as $flash): ?>
+            <div class="flash <?php echo $flash['type'] === 'error' ? 'error' : ''; ?>">
+                <?php echo Response::e($flash['message']); ?>
+            </div>
+        <?php endforeach; ?>
 
-            <div class="owner-payments">
-                <h2>Owner Payments Overview</h2>
-                <form method="get" action="owner_payments.php">
-                    <label for="filter_month">Select Month:</label>
+        <div class="eyebrow">Administration · Payments</div>
+        <h1>Owner Payments Overview</h1>
+        <p class="sub">Track monthly dues, send reminders, and issue receipts.</p>
+
+        <section class="card">
+            <form method="get" action="owner_payments.php" class="toolbar">
+                <div>
+                    <label for="filter_month">Select Month</label>
                     <select name="filter_month" id="filter_month">
                         <?php foreach ($monthOptions as $value => $label): ?>
                             <option value="<?php echo Response::e($value); ?>" <?php echo $filterMonth === (string) $value ? 'selected' : ''; ?>>
@@ -335,9 +217,11 @@ $flashes = Response::consumeFlashes();
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <button type="submit">Filter</button>
-                </form>
+                </div>
+                <button type="submit" class="btn btn-ghost">Filter</button>
+            </form>
 
+            <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
@@ -353,27 +237,33 @@ $flashes = Response::consumeFlashes();
                                     <td><?php echo Response::e($owner['full_name']); ?></td>
                                     <td><?php echo Response::e(number_format(PaymentService::AMOUNT, 2)); ?></td>
                                     <td>
-                                        <form method="post" action="owner_payments.php">
-                                            <?php echo Csrf::field(); ?>
-                                            <input type="hidden" name="action" value="send_reminder">
-                                            <input type="hidden" name="filter_month" value="<?php echo Response::e($filterMonth); ?>">
-                                            <input type="hidden" name="owner_id" value="<?php echo Response::e($owner['owner_id']); ?>">
-                                            <button type="submit">Send Reminder</button>
-                                        </form>
+                                        <div class="actions">
+                                            <form method="post" action="owner_payments.php">
+                                                <?php echo Csrf::field(); ?>
+                                                <input type="hidden" name="action" value="send_reminder">
+                                                <input type="hidden" name="filter_month" value="<?php echo Response::e($filterMonth); ?>">
+                                                <input type="hidden" name="owner_id" value="<?php echo Response::e($owner['owner_id']); ?>">
+                                                <button type="submit" class="btn btn-sm">Send Reminder</button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <tr><td colspan="3">No unpaid owners for the selected month.</td></tr>
+                            <tr class="empty-row"><td colspan="3">No unpaid owners for the selected month.</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
-                <a href="admin_payments.php" class="button">View Pending Payment</a>
             </div>
 
-            <div class="owner-payments">
-                <h2>Payments Made Overview</h2>
+            <div class="card-cta">
+                <a href="admin_payments.php" class="btn btn-ghost">View Pending Payment</a>
+            </div>
+        </section>
 
+        <section class="card">
+            <h2>Payments Made Overview</h2>
+            <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
@@ -391,23 +281,25 @@ $flashes = Response::consumeFlashes();
                                     <td><?php echo Response::e(number_format((float) $owner['amount_paid'], 2)); ?></td>
                                     <td><?php echo Response::e($owner['payment_date']); ?></td>
                                     <td>
-                                        <form method="post" action="owner_payments.php">
-                                            <?php echo Csrf::field(); ?>
-                                            <input type="hidden" name="action" value="generate_receipt">
-                                            <input type="hidden" name="filter_month" value="<?php echo Response::e($filterMonth); ?>">
-                                            <input type="hidden" name="payment_id" value="<?php echo Response::e($owner['payment_id']); ?>">
-                                            <button type="submit">Generate Receipt</button>
-                                        </form>
+                                        <div class="actions">
+                                            <form method="post" action="owner_payments.php">
+                                                <?php echo Csrf::field(); ?>
+                                                <input type="hidden" name="action" value="generate_receipt">
+                                                <input type="hidden" name="filter_month" value="<?php echo Response::e($filterMonth); ?>">
+                                                <input type="hidden" name="payment_id" value="<?php echo Response::e($owner['payment_id']); ?>">
+                                                <button type="submit" class="btn btn-sm">Generate Receipt</button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <tr><td colspan="4">No payments found for the selected month.</td></tr>
+                            <tr class="empty-row"><td colspan="4">No payments found for the selected month.</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
             </div>
-        </div>
+        </section>
     </main>
 </body>
 </html>

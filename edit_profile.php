@@ -1,57 +1,72 @@
-<?php
-session_start();
+﻿<?php
+require_once __DIR__ . '/config/bootstrap.php';
 
-// Check if the user is logged in and is an owner
-if (!isset($_SESSION['user_id']) || $_SESSION['user_type'] !== 'owner') {
-    header("Location: login.php");
-    exit();
+Auth::requireRole('owner', 'login.php');
+
+$db = Database::getInstance();
+$userId = Auth::id();
+$error = '';
+
+$user = $db->fetchOne('SELECT full_name, email, house_unit FROM users WHERE id = ?', 'i', $userId);
+if (!$user) {
+    Auth::logout();
+    Response::redirect('login.php');
 }
 
-include 'db.php';
+$fullName = $user['full_name'];
+$email = $user['email'];
+$houseUnit = $user['house_unit'];
 
-// Fetch owner's current information
-$user_id = $_SESSION['user_id'];
-$stmt = $conn->prepare("SELECT full_name, email, house_unit FROM users WHERE id = ?");
-$stmt->bind_param("i", $user_id);
-$stmt->execute();
-$stmt->bind_result($full_name, $email, $house_unit);
-$stmt->fetch();
-$stmt->close();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    Csrf::requireValid();
+    Validator::reset();
 
-// Handle form submission for updating profile
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $new_full_name = $_POST['full_name'];
-    $new_email = $_POST['email'];
-    $new_password = $_POST['password'];
+    $fullName = Validator::required($_POST['full_name'] ?? '', 'Full name');
+    $email = Validator::email($_POST['email'] ?? '', 'Email');
+    $newPassword = (string) ($_POST['password'] ?? '');
 
-    // Update user's profile in the database
-    if (!empty($new_password)) {
-        // Update with the new password (hashed)
-        $password_hash = password_hash($new_password, PASSWORD_DEFAULT);
-        $update_stmt = $conn->prepare("UPDATE users SET full_name = ?, email = ?, password = ? WHERE id = ?");
-        $update_stmt->bind_param("sssi", $new_full_name, $new_email, $password_hash, $user_id);
-    } else {
-        // Update without changing the password
-        $update_stmt = $conn->prepare("UPDATE users SET full_name = ?, email = ? WHERE id = ?");
-        $update_stmt->bind_param("ssi", $new_full_name, $new_email, $user_id);
+    if ($newPassword !== '' && strlen($newPassword) < 8) {
+        Validator::addError('Password', 'Password must be at least 8 characters.');
     }
 
-    if ($update_stmt->execute()) {
-        // Update session variables with new information
-        $_SESSION['full_name'] = $new_full_name;
-        $_SESSION['email'] = $new_email;
-
-        // Redirect to owner dashboard after successful update
-        header("Location: owner_dashboard.php");
-        exit();
-    } else {
-        $update_error = "Failed to update profile. Please try again.";
+    $existing = $db->fetchOne('SELECT id FROM users WHERE email = ? AND id <> ? LIMIT 1', 'si', $email, $userId);
+    if ($existing) {
+        Validator::addError('Email', 'Email address is already in use.');
     }
 
-    $update_stmt->close();
+    if (!Validator::hasErrors()) {
+        try {
+            if ($newPassword !== '') {
+                $passwordHash = Auth::hashPassword($newPassword);
+                $db->execute(
+                    'UPDATE users SET full_name = ?, email = ?, password = ? WHERE id = ?',
+                    'sssi',
+                    $fullName,
+                    $email,
+                    $passwordHash,
+                    $userId
+                );
+            } else {
+                $db->execute(
+                    'UPDATE users SET full_name = ?, email = ? WHERE id = ?',
+                    'ssi',
+                    $fullName,
+                    $email,
+                    $userId
+                );
+            }
+
+            $_SESSION['full_name'] = $fullName;
+            $_SESSION['email'] = $email;
+            Response::redirect('owner_dashboard.php');
+        } catch (Throwable $e) {
+            $error = 'Failed to update profile. Please try again.';
+        }
+    } else {
+        $error = Validator::firstError();
+    }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,99 +75,69 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Edit Profile - Salvia Apartment Management System</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
-        body {
-            background-color: #0b0c10;
-            color: #c5c6c7;
-            margin: 0;
-            font-family: 'Roboto', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .form-container {
-            background-color: #1f2833;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            width: 300px;
-            max-width: 100%;
-            text-align: center;
-        }
-
-        .form-container h2 {
-            color: #1565c0; /* Updated theme color */
-        }
-
-        .form-container form {
-            margin-top: 20px;
-            text-align: left;
-        }
-
-        .form-container input[type="text"], .form-container input[type="email"], .form-container input[type="password"] {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-sizing: border-box;
-        }
-
-        .form-container input[type="submit"] {
-            background-color: #1565c0; /* Updated theme color */
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        .form-container input[type="submit"]:hover {
-            background-color: #0d47a1; /* Darker shade of the theme color on hover */
-        }
-
-        .error-message {
-            color: #ff3333;
-            margin-top: 10px;
-        }
-
-        .back-button {
-            margin-top: 20px;
-        }
-
-        .back-button a {
-            text-decoration: none;
-            background-color: #1565c0; /* Updated theme color */
-            color: #fff;
-            padding: 10px 20px;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-        }
-
-        .back-button a:hover {
-            background-color: #0d47a1; /* Darker shade of the theme color on hover */
-        }
+        :root { --primary:#1565c0; --primary-dark:#0d47a1; --bg:#eef4fb; --card:#ffffff; --text:#1f2937; --muted:#5f6b7a; --danger:#c62828; }
+        * { box-sizing:border-box; }
+        body { margin:0; font-family:Arial, sans-serif; background:linear-gradient(180deg,#eaf2fb 0%, #f7faff 100%); color:var(--text); min-height:100vh; }
+        .page { max-width:760px; margin:40px auto; padding:0 20px; }
+        .card { background:var(--card); border-radius:14px; box-shadow:0 10px 30px rgba(13,71,161,.10); padding:28px; }
+        .eyebrow { color:var(--primary); font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:8px; }
+        h1 { margin:0 0 8px; color:#123b6d; font-size:30px; }
+        .sub { margin:0 0 24px; color:var(--muted); line-height:1.5; }
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .field { margin-bottom:16px; }
+        .field.full { grid-column:1 / -1; }
+        label { display:block; margin-bottom:8px; font-weight:700; color:#294766; font-size:14px; }
+        input { width:100%; padding:12px 14px; border:1px solid #cfdceb; border-radius:10px; font-size:15px; color:var(--text); background:#fbfdff; }
+        input:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(21,101,192,.12); }
+        input[disabled] { background:#f3f6fa; color:#66788c; }
+        .hint { margin-top:6px; color:var(--muted); font-size:12px; }
+        .actions { display:flex; gap:12px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+        .btn { display:inline-block; border:none; border-radius:10px; padding:12px 18px; font-weight:700; font-size:14px; cursor:pointer; text-decoration:none; }
+        .btn-primary { background:var(--primary); color:#fff; }
+        .btn-primary:hover { background:var(--primary-dark); }
+        .btn-secondary { background:#e8f1fb; color:var(--primary); }
+        .error { background:#fdecea; color:var(--danger); padding:12px 14px; border-radius:10px; margin-bottom:18px; border:1px solid #f6caca; }
+        @media (max-width:700px){ .grid{grid-template-columns:1fr;} .page{margin:20px auto;} .card{padding:22px;} }
     </style>
 </head>
 <body>
-    <div class="form-container">
-        <h2>Edit Your Profile</h2>
-        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST">
-            <input type="text" name="full_name" placeholder="Full Name" value="<?php echo htmlspecialchars($full_name); ?>" required>
-            <input type="email" name="email" placeholder="Email Address" value="<?php echo htmlspecialchars($email); ?>" required>
-            <input type="text" name="house_unit" placeholder="House Unit" value="<?php echo htmlspecialchars($house_unit); ?>" disabled>
-            <input type="password" name="password" placeholder="New Password">
-            <input type="submit" value="Update Profile">
-        </form>
-        <?php
-        if (isset($update_error)) {
-            echo '<p class="error-message">' . $update_error . '</p>';
-        }
-        ?>
-        <div class="back-button">
-            <a href="owner_dashboard.php">Back to Dashboard</a>
+    <div class="page">
+        <div class="card">
+            <div class="eyebrow">Owner Account</div>
+            <h1>Edit Profile</h1>
+            <p class="sub">Update your account details. Leave the password field blank to keep your current password.</p>
+
+            <?php if ($error !== ''): ?>
+                <div class="error"><?php echo Response::e($error); ?></div>
+            <?php endif; ?>
+
+            <form action="edit_profile.php" method="POST">
+                <?php echo Csrf::field(); ?>
+                <div class="grid">
+                    <div class="field">
+                        <label for="full_name">Full Name</label>
+                        <input type="text" id="full_name" name="full_name" value="<?php echo Response::e($fullName); ?>" required maxlength="255">
+                    </div>
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" value="<?php echo Response::e($email); ?>" required maxlength="255">
+                    </div>
+                    <div class="field">
+                        <label for="house_unit">House Unit</label>
+                        <input type="text" id="house_unit" value="<?php echo Response::e($houseUnit); ?>" disabled>
+                        <div class="hint">House unit is managed by the administrator.</div>
+                    </div>
+                    <div class="field">
+                        <label for="password">New Password</label>
+                        <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" placeholder="Leave blank to keep current password">
+                        <div class="hint">Minimum 8 characters when changing password.</div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a href="owner_dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </form>
         </div>
     </div>
 </body>

@@ -82,75 +82,92 @@ $statuses = MaintenanceService::STATUSES;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Maintenance Reports - Salvia Apartment Management System</title>
     <link rel="stylesheet" href="css/maintenance_timeline.css">
+    <link rel="stylesheet" href="css/admin-pink.css">
     <style>
+        :root{--pink:#e9599a;--pink-dark:#c2185b;--pink-deep:#ad1457;--pink-bg:#fdf1f6;--pink-line:#f3c3d8;--pink-soft:#fce4ef;--cream:#f5e5ab;--ink:#3d2430;--muted:#96607a;}
         * { box-sizing: border-box; }
         body {
             margin: 0;
             font-family: 'Roboto', Arial, sans-serif;
-            background: #eef4fb;
-            color: #1f2d3d;
+            background: var(--pink-bg);
+            color: var(--ink);
             display: flex;
             min-height: 100vh;
         }
         .sidebar {
             width: 250px;
             flex: 0 0 250px;
-            background: linear-gradient(180deg, #0d47a1, #1565c0);
+            background: linear-gradient(180deg, var(--pink-dark), var(--pink));
             color: #fff;
-            padding: 20px 0;
+            padding: 22px 0;
             position: fixed;
             top: 0;
             bottom: 0;
+            left: 0;
             overflow-y: auto;
+            box-shadow: 2px 0 18px rgba(194, 24, 91, 0.22);
         }
         .sidebar .logo {
             text-align: center;
-            font-size: 1.3em;
+            font-size: 1.25rem;
             font-weight: 700;
-            margin-bottom: 20px;
-            padding: 0 12px;
+            margin-bottom: 14px;
+            padding: 0 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
         }
         .sidebar a {
             color: #fff;
             text-decoration: none;
             padding: 12px 22px;
             display: block;
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border-left: 4px solid transparent;
         }
         .sidebar a:hover, .sidebar a.active {
-            background: rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.2);
             border-left: 4px solid #fff;
-            padding-left: 18px;
+            padding-left: 22px;
         }
         main {
             margin-left: 250px;
-            padding: 24px;
+            padding: 28px 32px 60px;
             width: calc(100% - 250px);
-            max-width: 1100px;
+            max-width: 1150px;
+        }
+        .eyebrow {
+            color: var(--pink);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
         }
         h1 {
-            color: #0d47a1;
+            color: var(--pink-dark);
             margin: 0 0 6px;
             font-size: 1.7rem;
         }
         .subtitle {
-            color: #52616f;
-            margin: 0 0 18px;
+            color: var(--muted);
+            margin: 0 0 20px;
         }
         .card {
             background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 14px rgba(16, 42, 67, 0.08);
-            padding: 20px;
+            border: 1px solid var(--pink-line);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(194, 24, 91, 0.10);
+            padding: 22px;
             margin-bottom: 20px;
-            border-top: 4px solid #1565c0;
+            border-top: 4px solid var(--pink);
         }
         .flash, .alert {
-            padding: 10px 14px;
-            border-radius: 6px;
+            padding: 11px 15px;
+            border-radius: 9px;
             margin-bottom: 14px;
+            font-weight: 600;
         }
-        .flash { background: #e3f6e8; color: #1b6e37; border-left: 4px solid #1b6e37; }
+        .flash { background: var(--pink-soft); color: var(--pink-deep); border-left: 4px solid var(--pink); }
         .alert { background: #fdecea; color: #b3261e; border-left: 4px solid #b3261e; }
         .report-head {
             display: flex;
@@ -162,7 +179,7 @@ $statuses = MaintenanceService::STATUSES;
         .report-head h2 {
             margin: 0;
             font-size: 1.1rem;
-            color: #0d47a1;
+            color: var(--pink-dark);
         }
         .report-meta {
             display: grid;
@@ -172,9 +189,9 @@ $statuses = MaintenanceService::STATUSES;
             margin: 8px 0;
         }
         .description {
-            background: #f6f9fd;
-            border: 1px solid #e1e9f2;
-            border-radius: 8px;
+            background: #fff5f9;
+            border: 1px solid var(--pink-line);
+            border-radius: 10px;
             padding: 12px;
             margin: 12px 0;
             white-space: pre-wrap;
@@ -186,65 +203,70 @@ $statuses = MaintenanceService::STATUSES;
             margin-top: 14px;
         }
         form.inline-form {
-            background: #f6f9fd;
-            border: 1px solid #e1e9f2;
-            border-radius: 10px;
-            padding: 14px;
+            background: #fff5f9;
+            border: 1px solid var(--pink-line);
+            border-radius: 12px;
+            padding: 16px;
             margin: 0;
         }
         form.inline-form h3 {
             margin: 0 0 10px;
             font-size: 0.95rem;
-            color: #0d47a1;
+            color: var(--pink-dark);
         }
         label {
             display: block;
             font-size: 0.82rem;
             font-weight: 700;
-            color: #33475b;
+            color: #7a2348;
             margin-bottom: 4px;
         }
         select, textarea, input[type="file"] {
             width: 100%;
-            padding: 9px;
-            border: 1px solid #cfd9e4;
-            border-radius: 6px;
+            padding: 10px;
+            border: 1px solid #e9a9c6;
+            border-radius: 9px;
             font-size: 0.9rem;
             margin-bottom: 10px;
             font-family: inherit;
+            background: #fff;
+        }
+        select:focus, textarea:focus, input[type="file"]:focus {
+            outline: none;
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(233, 89, 154, 0.18);
         }
         textarea { min-height: 70px; resize: vertical; }
         button {
-            background: #1565c0;
+            background: var(--pink);
             color: #fff;
             border: none;
-            border-radius: 6px;
-            padding: 9px 16px;
+            border-radius: 9px;
+            padding: 10px 16px;
             font-weight: 700;
             cursor: pointer;
         }
-        button:hover { background: #0d47a1; }
-        .create-form { max-width: 560px; }
-        .create-form h2 { margin-top: 0; color: #0d47a1; }
+        button:hover { background: var(--pink-dark); }
+        .create-form { max-width: 600px; }
+        .create-form h2 { margin-top: 0; color: var(--pink-dark); }
         table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e1e9f2; font-size: 0.88rem; }
-        th { color: #0d47a1; }
+        th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--pink-line); font-size: 0.88rem; }
+        th { color: var(--pink-dark); }
+        @media (max-width: 900px) {
+            .sidebar { position: static; width: auto; flex: 0 0 auto; padding: 10px; }
+            body { display: block; }
+            main { margin-left: 0; width: auto; padding: 20px 16px 48px; }
+        }
     </style>
 </head>
 <body>
     <div class="sidebar">
         <div class="logo">AMS Admin Page</div>
-        <a href="dashboard.php">Dashboard</a>
-        <a href="parking_bookings.php">View Parking Bookings</a>
-        <a class="active" href="maintenance_reports.php">View Maintenance Reports</a>
-        <a href="owner_payments.php">View Owner Payments</a>
-        <a href="owner_management.php">Manage Owners</a>
-        <a href="update_notices.php">Update Notices</a>
-        <a href="staff_management.php">Manage Staff</a>
-        <a href="logout.php">Logout</a>
+        <?php require __DIR__ . '/app/Views/admin/sidebar.php'; ?>
     </div>
 
     <main>
+        <div class="eyebrow">Administration · Maintenance</div>
         <h1>Maintenance Reports</h1>
         <p class="subtitle">Assign staff, update progress and review the complete status history.</p>
 

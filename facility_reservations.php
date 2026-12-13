@@ -53,20 +53,12 @@ foreach ($allReservations as $reservation) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Facility Reservations - Salvia Apartment Management System</title>
     <link rel="stylesheet" href="css/facility.css">
+    <link rel="stylesheet" href="css/admin-pink.css">
 </head>
 <body class="admin-body">
     <aside class="admin-sidebar">
         <div class="logo">AMS Admin Page</div>
-        <a href="dashboard.php">Dashboard</a>
-        <a href="parking_bookings.php">View Parking Bookings</a>
-        <a href="maintenance_reports.php">View Maintenance Reports</a>
-        <a href="manage_facilities.php">Manage Facilities</a>
-        <a class="active" href="facility_reservations.php">Facility Reservations</a>
-        <a href="owner_payments.php">View Owner Payments</a>
-        <a href="owner_management.php">Manage Owners</a>
-        <a href="update_notices.php">Update Notices</a>
-        <a href="staff_management.php">Manage Staff</a>
-        <a href="logout.php">Logout</a>
+        <?php require __DIR__ . '/app/Views/admin/sidebar.php'; ?>
     </aside>
 
     <main class="admin-main">

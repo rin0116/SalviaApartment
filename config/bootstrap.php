@@ -1,5 +1,35 @@
 <?php
 
+$salviaEnvFile = dirname(__DIR__) . '/.env';
+
+if (is_file($salviaEnvFile) && is_readable($salviaEnvFile)) {
+    foreach (file($salviaEnvFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $salviaLine) {
+        $salviaLine = trim($salviaLine);
+
+        if ($salviaLine === '' || $salviaLine[0] === '#' || strpos($salviaLine, '=') === false) {
+            continue;
+        }
+
+        list($salviaKey, $salviaValue) = explode('=', $salviaLine, 2);
+        $salviaKey = trim($salviaKey);
+        $salviaValue = trim($salviaValue);
+
+        if (strlen($salviaValue) >= 2) {
+            $salviaFirst = $salviaValue[0];
+            $salviaLast = substr($salviaValue, -1);
+
+            if (($salviaFirst === '"' && $salviaLast === '"') || ($salviaFirst === "'" && $salviaLast === "'")) {
+                $salviaValue = substr($salviaValue, 1, -1);
+            }
+        }
+
+        if ($salviaKey !== '' && getenv($salviaKey) === false) {
+            putenv($salviaKey . '=' . $salviaValue);
+            $_ENV[$salviaKey] = $salviaValue;
+        }
+    }
+}
+
 $salviaConfig = require __DIR__ . '/app.php';
 date_default_timezone_set($salviaConfig['app']['timezone']);
 
