@@ -15,12 +15,12 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f5f8fc;
+            background: #f2f2f2;
             color: #333;
         }
 
         header {
-            background: #1565c0;
+            background: #303030;
             color: white;
             padding: 20px 8%;
             display: flex;
@@ -33,8 +33,8 @@
         }
 
         .login-btn {
-            background: white;
-            color: #1565c0;
+            background: #d6d6d6;
+            color: #292929;
             padding: 10px 22px;
             border-radius: 5px;
             text-decoration: none;
@@ -43,29 +43,41 @@
 
         .hero {
             text-align: center;
-            padding: 90px 20px;
-            background: white;
+            padding: 120px 20px;
+            background:
+                linear-gradient(
+                    rgba(25, 25, 25, 0.75),
+                    rgba(55, 55, 55, 0.75)
+                ),
+                url('img/landingg.jpg') center/cover no-repeat;
+            color: white;
         }
 
         .hero h1 {
-            color: #1565c0;
+            color: white;
             font-size: 36px;
             margin-bottom: 15px;
         }
 
         .hero p {
-            color: #666;
+            color: #e0e0e0;
             margin-bottom: 25px;
             line-height: 1.6;
         }
 
         .get-started {
             display: inline-block;
-            background: #1565c0;
-            color: white;
+            background: #c0c0c0;
+            color: #222;
             padding: 12px 25px;
             border-radius: 5px;
             text-decoration: none;
+            font-weight: bold;
+        }
+
+        .get-started:hover,
+        .login-btn:hover {
+            background: #ffffff;
         }
 
         .features {
@@ -74,7 +86,7 @@
         }
 
         .features h2 {
-            color: #1565c0;
+            color: #303030;
             margin-bottom: 30px;
         }
 
@@ -88,11 +100,11 @@
             background: white;
             padding: 25px;
             border-radius: 8px;
-            border: 1px solid #e0e0e0;
+            border: 1px solid #d5d5d5;
         }
 
         .feature h3 {
-            color: #1565c0;
+            color: #505050;
             margin-bottom: 10px;
         }
 
@@ -103,7 +115,7 @@
         }
 
         footer {
-            background: #1565c0;
+            background: #303030;
             color: white;
             text-align: center;
             padding: 18px;
@@ -183,9 +195,12 @@
 </section>
 
 <footer>
-    <p>&copy; <?php echo date('Y'); ?> Salvia Apartments. All Rights Reserved.</p>
+    <p>
+        &copy; <?php echo date('Y'); ?>
+        Salvia Apartments. All Rights Reserved.
+    </p>
 </footer>
 
 </body>
 </html>
-```
+
