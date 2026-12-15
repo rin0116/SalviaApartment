@@ -8,7 +8,7 @@ body {
 
 .sidebar {
     width: 250px;
-    background-color: #e9599a;
+    background-color: #1565c0;
     color: #fff;
     display: flex;
     flex-direction: column;
@@ -86,7 +86,7 @@ form input, form textarea, form select, form button {
 }
 
 form button {
-    background-color: #e9599a; /* Darker blue for buttons */
+    background-color: #1565c0; /* Darker blue for buttons */
     color: #fff;
     border: none;
     cursor: pointer;

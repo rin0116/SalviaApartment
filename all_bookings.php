@@ -23,7 +23,7 @@ $bookings = $db->fetchAll('SELECT id, visitor_name, parking_space_id, start_date
             margin: 0;
             display: flex;
             height: 100vh;
-            color: #e9599a;
+            color: #1565c0;
             backdrop-filter: blur(4px);
 
         }
@@ -31,7 +31,7 @@ $bookings = $db->fetchAll('SELECT id, visitor_name, parking_space_id, start_date
 
         .sidebar {
             width: 250px;
-            background-color: #e9599a;
+            background-color: #1565c0;
             color: #fff;
             display: flex;
             flex-direction: column;
@@ -49,7 +49,7 @@ $bookings = $db->fetchAll('SELECT id, visitor_name, parking_space_id, start_date
         }
 
         .sidebar a:hover {
-            background-color: #f5e5ab;
+            background-color: #e8f1fb;
         }
 
         .sidebar .logo {
@@ -92,7 +92,7 @@ $bookings = $db->fetchAll('SELECT id, visitor_name, parking_space_id, start_date
         }
 
         .box {
-            background-color: #f5e5ab;
+            background-color: #e8f1fb;
             border-radius: 10px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             margin-bottom: 20px;
@@ -103,7 +103,7 @@ $bookings = $db->fetchAll('SELECT id, visitor_name, parking_space_id, start_date
 
         .box h3 {
             margin-top: 0;
-            color: #e9599a;
+            color: #1565c0;
         }
 
         .box p {
@@ -129,7 +129,7 @@ $bookings = $db->fetchAll('SELECT id, visitor_name, parking_space_id, start_date
         .button {
             display: inline-block;
             padding: 10px 20px;
-            background-color: #e9599a;
+            background-color: #1565c0;
             color: white;
             text-decoration: none;
             border-radius: 5px;
@@ -154,7 +154,7 @@ $bookings = $db->fetchAll('SELECT id, visitor_name, parking_space_id, start_date
         }
 
         th {
-          background-color: #e9599a; 
+          background-color: #1565c0; 
             color: white; }
 
         footer {

@@ -51,14 +51,15 @@ $statuses = MaintenanceService::STATUSES;
         body {
             margin: 0;
             font-family: 'Roboto', Arial, sans-serif;
-            background: #eef4fb;
+            background: linear-gradient(rgba(247,241,233,.92), rgba(247,241,233,.92)), url('img/apartment3.jpg') no-repeat center center fixed;
+            background-size: cover;
             color: #1f2d3d;
         }
         header {
-            background: linear-gradient(135deg, #0d47a1, #1565c0);
+            background: linear-gradient(135deg, #7a5730, #9c7442);
             color: #fff;
             padding: 20px 0;
-            box-shadow: 0 2px 10px rgba(13, 71, 161, 0.25);
+            box-shadow: 0 2px 10px rgba(156, 116, 66, 0.25);
         }
         .container {
             width: 100%;
@@ -85,8 +86,8 @@ $statuses = MaintenanceService::STATUSES;
         }
         header nav a:hover, header nav a.active { background: rgba(255, 255, 255, 0.28); }
         main { padding: 24px 0 48px; }
-        h2.page-title { color: #0d47a1; margin: 0 0 6px; }
-        p.subtitle { color: #52616f; margin: 0 0 18px; }
+        h2.page-title { color: #7a5730; margin: 0 0 6px; }
+        p.subtitle { color: #6b5844; margin: 0 0 18px; }
         .flash, .alert { padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
         .flash { background: #e3f6e8; color: #1b6e37; border-left: 4px solid #1b6e37; }
         .alert { background: #fdecea; color: #b3261e; border-left: 4px solid #b3261e; }
@@ -96,10 +97,10 @@ $statuses = MaintenanceService::STATUSES;
             box-shadow: 0 4px 14px rgba(16, 42, 67, 0.08);
             padding: 20px;
             margin-bottom: 20px;
-            border-top: 4px solid #1565c0;
+            border-top: 4px solid #9c7442;
         }
         .request-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
-        .request-head h2 { margin: 0; font-size: 1.1rem; color: #0d47a1; }
+        .request-head h2 { margin: 0; font-size: 1.1rem; color: #7a5730; }
         .request-meta {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -107,27 +108,27 @@ $statuses = MaintenanceService::STATUSES;
             font-size: 0.9rem;
         }
         .description {
-            background: #f6f9fd;
-            border: 1px solid #e1e9f2;
+            background: #faf5ee;
+            border: 1px solid #e8d9c5;
             border-radius: 8px;
             padding: 12px;
             margin: 12px 0;
             white-space: pre-wrap;
         }
         form.progress-form {
-            background: #f6f9fd;
-            border: 1px solid #e1e9f2;
+            background: #faf5ee;
+            border: 1px solid #e8d9c5;
             border-radius: 10px;
             padding: 14px;
             margin-top: 8px;
             max-width: 560px;
         }
-        form.progress-form h3 { margin: 0 0 10px; font-size: 0.95rem; color: #0d47a1; }
-        label { display: block; font-size: 0.82rem; font-weight: 700; color: #33475b; margin-bottom: 4px; }
+        form.progress-form h3 { margin: 0 0 10px; font-size: 0.95rem; color: #7a5730; }
+        label { display: block; font-size: 0.82rem; font-weight: 700; color: #5f4327; margin-bottom: 4px; }
         select, textarea {
             width: 100%;
             padding: 9px;
-            border: 1px solid #cfd9e4;
+            border: 1px solid #d7c4ab;
             border-radius: 6px;
             font-size: 0.9rem;
             margin-bottom: 10px;
@@ -135,7 +136,7 @@ $statuses = MaintenanceService::STATUSES;
         }
         textarea { min-height: 70px; resize: vertical; }
         button {
-            background: #1565c0;
+            background: #9c7442;
             color: #fff;
             border: none;
             border-radius: 6px;
@@ -143,15 +144,22 @@ $statuses = MaintenanceService::STATUSES;
             font-weight: 700;
             cursor: pointer;
         }
-        button:hover { background: #0d47a1; }
+        button:hover { background: #7a5730; }
         .empty {
             background: #fff;
             border-radius: 12px;
             padding: 28px;
             text-align: center;
-            color: #52616f;
+            color: #6b5844;
             box-shadow: 0 4px 14px rgba(16, 42, 67, 0.08);
         }
+        .mt-step { background: #f7f1e9; color: #6b5844; border-color: #e4d4bf; }
+        .mt-step.is-done { background: #f4ebdf; color: #7a5730; border-color: #d8c4a7; }
+        .mt-step.is-done .mt-dot { background: #9c7442; }
+        .mt-step.is-active { background: #9c7442; color: #fff; border-color: #7a5730; box-shadow: 0 4px 12px rgba(156, 116, 66, 0.25); }
+        .mt-step.is-active .mt-dot { color: #9c7442; }
+        .mt-history { border-left-color: #e4d4bf; }
+        .mt-entry::before { background: #9c7442; box-shadow: 0 0 0 2px #ead9c2; }
     </style>
 </head>
 <body>
@@ -213,7 +221,7 @@ $statuses = MaintenanceService::STATUSES;
 
                     <?php require __DIR__ . '/app/Views/maintenance/timeline.php'; ?>
 
-                    <form class="progress-form" method="post" action="maintenance_staff.php">
+                    <form class="progress-form" method="post" action="maintenance_staff.php" onsubmit="return confirm('Update this maintenance status?');">
                         <?php echo Csrf::field(); ?>
                         <input type="hidden" name="action" value="update_progress">
                         <input type="hidden" name="maintenance_id" value="<?php echo Response::e($request['request_id']); ?>">

@@ -138,7 +138,7 @@ foreach ($allReservations as $reservation) {
 
                     <?php if ($status === 'Pending'): ?>
                         <div class="decision-grid">
-                            <form method="post" action="facility_reservations.php" class="inline-form">
+                            <form method="post" action="facility_reservations.php" class="inline-form" onsubmit="return confirm('Approve this reservation?');">
                                 <?php echo Csrf::field(); ?>
                                 <input type="hidden" name="action" value="approve">
                                 <input type="hidden" name="booking_id" value="<?php echo (int) $reservation['id']; ?>">
@@ -150,7 +150,7 @@ foreach ($allReservations as $reservation) {
                                 </div>
                             </form>
 
-                            <form method="post" action="facility_reservations.php" class="inline-form">
+                            <form method="post" action="facility_reservations.php" class="inline-form" onsubmit="return confirm('Reject this reservation?');">
                                 <?php echo Csrf::field(); ?>
                                 <input type="hidden" name="action" value="reject">
                                 <input type="hidden" name="booking_id" value="<?php echo (int) $reservation['id']; ?>">

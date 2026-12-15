@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $error = Validator::firstError();
         }
-    } catch (RuntimeException $e) {
+    } catch (Throwable $e) {
         $error = 'Login is temporarily unavailable. Please try again later.';
     }
 }

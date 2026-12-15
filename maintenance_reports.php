@@ -84,7 +84,7 @@ $statuses = MaintenanceService::STATUSES;
     <link rel="stylesheet" href="css/maintenance_timeline.css">
     <link rel="stylesheet" href="css/admin-pink.css">
     <style>
-        :root{--pink:#e9599a;--pink-dark:#c2185b;--pink-deep:#ad1457;--pink-bg:#fdf1f6;--pink-line:#f3c3d8;--pink-soft:#fce4ef;--cream:#f5e5ab;--ink:#3d2430;--muted:#96607a;}
+        :root{--pink:#1565c0;--pink-dark:#0d47a1;--pink-deep:#0b3d80;--pink-bg:#eef4fb;--pink-line:#dbe6f2;--pink-soft:#e8f1fb;--cream:#e8f1fb;--ink:#1f2937;--muted:#607082;}
         * { box-sizing: border-box; }
         body {
             margin: 0;
@@ -189,7 +189,7 @@ $statuses = MaintenanceService::STATUSES;
             margin: 8px 0;
         }
         .description {
-            background: #fff5f9;
+            background: #f8fbff;
             border: 1px solid var(--pink-line);
             border-radius: 10px;
             padding: 12px;
@@ -203,7 +203,7 @@ $statuses = MaintenanceService::STATUSES;
             margin-top: 14px;
         }
         form.inline-form {
-            background: #fff5f9;
+            background: #f8fbff;
             border: 1px solid var(--pink-line);
             border-radius: 12px;
             padding: 16px;
@@ -218,13 +218,13 @@ $statuses = MaintenanceService::STATUSES;
             display: block;
             font-size: 0.82rem;
             font-weight: 700;
-            color: #7a2348;
+            color: #123b6d;
             margin-bottom: 4px;
         }
         select, textarea, input[type="file"] {
             width: 100%;
             padding: 10px;
-            border: 1px solid #e9a9c6;
+            border: 1px solid #c9d9ea;
             border-radius: 9px;
             font-size: 0.9rem;
             margin-bottom: 10px;
@@ -311,7 +311,7 @@ $statuses = MaintenanceService::STATUSES;
                     <?php require __DIR__ . '/app/Views/maintenance/timeline.php'; ?>
 
                     <div class="forms-grid">
-                        <form class="inline-form" method="post" action="maintenance_reports.php">
+                        <form class="inline-form" method="post" action="maintenance_reports.php" onsubmit="return confirm('Update this maintenance status?');">
                             <?php echo Csrf::field(); ?>
                             <input type="hidden" name="action" value="update_progress">
                             <input type="hidden" name="maintenance_id" value="<?php echo Response::e($report['request_id']); ?>">
@@ -327,7 +327,7 @@ $statuses = MaintenanceService::STATUSES;
                             <button type="submit">Update Progress</button>
                         </form>
 
-                        <form class="inline-form" method="post" action="maintenance_reports.php">
+                        <form class="inline-form" method="post" action="maintenance_reports.php" onsubmit="return confirm('Assign this staff member?');">
                             <?php echo Csrf::field(); ?>
                             <input type="hidden" name="action" value="assign_staff">
                             <input type="hidden" name="maintenance_id" value="<?php echo Response::e($report['request_id']); ?>">

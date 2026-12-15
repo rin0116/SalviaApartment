@@ -87,13 +87,13 @@ try {
             margin: 0;
             display: flex;
             height: 100vh;
-            color: #e9599a;
+            color: #1565c0;
             backdrop-filter: blur(4px);
 
         }
         .sidebar {
             width: 250px;
-            background-color: #e9599a;
+            background-color: #1565c0;
             color: #fff;
             display: flex;
             flex-direction: column;
@@ -159,7 +159,7 @@ try {
         }
 
         .notice-list li a:hover {
-            background-color: #e9599a;
+            background-color: #1565c0;
         }
 
         .main-content {
@@ -174,7 +174,7 @@ try {
         }
 
         label {
-            color: #e9599a;
+            color: #1565c0;
             display: block;
             margin-bottom: 10px;
         }
@@ -192,7 +192,7 @@ try {
 
         input[type="submit"],
         button[type="submit"] {
-            background-color: #e9599a;
+            background-color: #1565c0;
             color: #000000;
             border: none;
             padding: 10px 20px;

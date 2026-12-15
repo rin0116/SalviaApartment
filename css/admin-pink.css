@@ -1,46 +1,46 @@
 :root {
-    --pink: #e9599a !important;
-    --pink-dark: #c2185b !important;
-    --pink-deep: #ad1457 !important;
-    --pink-soft: #fce4ef !important;
-    --pink-bg: #fdf1f6 !important;
-    --pink-line: #f3c3d8 !important;
-    --pink-head: #f7cfe1 !important;
-    --accent: #f5e5ab !important;
-    --accent-strong: #ffe37f !important;
-    --primary: #e9599a !important;
-    --primary-dark: #c2185b !important;
-    --bg: #fdf1f6 !important;
+    --pink: #1565c0 !important;
+    --pink-dark: #0d47a1 !important;
+    --pink-deep: #0b3d80 !important;
+    --pink-soft: #e8f1fb !important;
+    --pink-bg: #eef4fb !important;
+    --pink-line: #dbe6f2 !important;
+    --pink-head: #d7e8fb !important;
+    --accent: #e8f1fb !important;
+    --accent-strong: #d7e8fb !important;
+    --primary: #1565c0 !important;
+    --primary-dark: #0d47a1 !important;
+    --bg: #eef4fb !important;
     --card: #ffffff !important;
-    --text: #3d2430 !important;
-    --muted: #96607a !important;
-    --line: #f3c3d8 !important;
-    --blue: #e9599a !important;
-    --blue-dark: #c2185b !important;
-    --blue-deep: #ad1457 !important;
-    --blue-soft: #fdf1f6 !important;
-    --ink: #3d2430 !important;
+    --text: #1f2937 !important;
+    --muted: #607082 !important;
+    --line: #dbe6f2 !important;
+    --blue: #1565c0 !important;
+    --blue-dark: #0d47a1 !important;
+    --blue-deep: #0b3d80 !important;
+    --blue-soft: #eef4fb !important;
+    --ink: #1f2937 !important;
 }
 
 body {
     background-color: var(--pink-bg) !important;
-    color: #3d2430 !important;
+    color: #1f2937 !important;
 }
 
 /* Header / top bar */
 header,
 .topbar {
-    background: linear-gradient(135deg, #c2185b, #e9599a) !important;
+    background: linear-gradient(135deg, #0d47a1, #1565c0) !important;
     color: #ffffff !important;
-    box-shadow: 0 4px 18px rgba(194, 24, 91, 0.25) !important;
+    box-shadow: 0 4px 18px rgba(21, 101, 192, 0.25) !important;
 }
 
 /* Sidebar */
 .sidebar,
 .admin-sidebar {
-    background: linear-gradient(180deg, #c2185b, #e9599a) !important;
+    background: linear-gradient(180deg, #0d47a1, #1565c0) !important;
     color: #ffffff !important;
-    box-shadow: 2px 0 14px rgba(194, 24, 91, 0.2) !important;
+    box-shadow: 2px 0 14px rgba(21, 101, 192, 0.2) !important;
 }
 
 .sidebar a,
@@ -68,12 +68,12 @@ header,
 }
 
 footer {
-    background: linear-gradient(135deg, #c2185b, #e9599a) !important;
+    background: linear-gradient(135deg, #0d47a1, #1565c0) !important;
     color: #ffffff !important;
 }
 
 .admin-body {
-    background: #fdf1f6 !important;
+    background: #eef4fb !important;
 }
 
 /* Headings */
@@ -83,7 +83,7 @@ h1, h2, h3, h4,
 .card h2,
 .card h3,
 .stat .value {
-    color: #c2185b !important;
+    color: #0d47a1 !important;
 }
 
 header h1,
@@ -95,7 +95,7 @@ header h1,
 }
 
 .eyebrow {
-    color: #e9599a !important;
+    color: #1565c0 !important;
 }
 
 p.subtitle,
@@ -103,7 +103,7 @@ p.subtitle,
 .card .sub,
 .stat .label,
 .notification-meta {
-    color: #96607a !important;
+    color: #607082 !important;
 }
 
 /* Buttons */
@@ -114,8 +114,8 @@ button,
 input[type="submit"],
 a.button,
 .button {
-    background-color: #e9599a !important;
-    border-color: #e9599a !important;
+    background-color: #1565c0 !important;
+    border-color: #1565c0 !important;
     color: #ffffff !important;
 }
 
@@ -126,8 +126,8 @@ button:hover,
 input[type="submit"]:hover,
 a.button:hover,
 .button:hover {
-    background-color: #c2185b !important;
-    border-color: #c2185b !important;
+    background-color: #0d47a1 !important;
+    border-color: #0d47a1 !important;
 }
 
 .btn-light {
@@ -137,20 +137,20 @@ a.button:hover,
 }
 
 .btn-link {
-    background-color: #e9599a !important;
+    background-color: #1565c0 !important;
     color: #ffffff !important;
 }
 
 .btn-link:hover {
-    background-color: #c2185b !important;
+    background-color: #0d47a1 !important;
 }
 
 .btn-link.cancel {
-    background-color: #96607a !important;
+    background-color: #607082 !important;
 }
 
 .btn-link.cancel:hover {
-    background-color: #7a2348 !important;
+    background-color: #123b6d !important;
 }
 
 .btn-light:hover {
@@ -158,22 +158,22 @@ a.button:hover,
 }
 
 .btn-secondary {
-    background: #fce4ef !important;
-    border-color: #f3c3d8 !important;
-    color: #ad1457 !important;
+    background: #e8f1fb !important;
+    border-color: #dbe6f2 !important;
+    color: #0b3d80 !important;
 }
 
 .btn-secondary:hover {
-    background: #fbd6e6 !important;
+    background: #d7e8fb !important;
 }
 
 /* Links */
 a {
-    color: #c2185b;
+    color: #0d47a1;
 }
 
 a:hover {
-    color: #ad1457;
+    color: #0b3d80;
 }
 
 /* Cards / stats */
@@ -184,23 +184,23 @@ a:hover {
 .login-card,
 .form-container,
 .notification-item {
-    border-color: #f3c3d8 !important;
-    box-shadow: 0 6px 18px rgba(194, 24, 91, 0.10) !important;
+    border-color: #dbe6f2 !important;
+    box-shadow: 0 6px 18px rgba(21, 101, 192, 0.10) !important;
 }
 
 .request-card {
-    border-top-color: #e9599a !important;
+    border-top-color: #1565c0 !important;
 }
 
 .stat .value {
-    color: #ad1457 !important;
+    color: #0b3d80 !important;
 }
 
 /* Tables */
 th,
 thead th {
-    background-color: #f7cfe1 !important;
-    color: #7a2348 !important;
+    background-color: #d7e8fb !important;
+    color: #123b6d !important;
 }
 
 table,
@@ -210,12 +210,12 @@ td {
 }
 
 tr:hover td {
-    background-color: #fff5f9 !important;
+    background-color: #f8fbff !important;
 }
 
 /* Forms */
 label {
-    color: #7a2348 !important;
+    color: #123b6d !important;
 }
 
 input[type="text"],
@@ -227,23 +227,23 @@ input[type="password"],
 input[type="search"],
 select,
 textarea {
-    border-color: #e9a9c6 !important;
+    border-color: #c9d9ea !important;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     outline: none !important;
-    border-color: #e9599a !important;
-    box-shadow: 0 0 0 3px rgba(233, 89, 154, 0.18) !important;
+    border-color: #1565c0 !important;
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.18) !important;
 }
 
 /* Pills / badges / filters */
 .unread-pill,
 .type-badge,
 .unread-badge {
-    background: #fce4ef !important;
-    color: #ad1457 !important;
+    background: #e8f1fb !important;
+    color: #0b3d80 !important;
 }
 
 .status-badge {
@@ -252,22 +252,22 @@ textarea:focus {
 }
 
 .filter-tabs a {
-    color: #ad1457 !important;
-    border-color: #f3c3d8 !important;
+    color: #0b3d80 !important;
+    border-color: #dbe6f2 !important;
 }
 
 .filter-tabs a.active,
 .filter-tabs a:hover {
-    background: #e9599a !important;
-    border-color: #e9599a !important;
+    background: #1565c0 !important;
+    border-color: #1565c0 !important;
     color: #ffffff !important;
 }
 
 /* Flash messages */
 .flash {
     background: #fdeaf3 !important;
-    color: #ad1457 !important;
-    border-left-color: #e9599a !important;
+    color: #0b3d80 !important;
+    border-left-color: #1565c0 !important;
 }
 
 .flash.error {

@@ -19,7 +19,6 @@ $bookings = $db->fetchAll(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Select Date and Time - Salvia Apartment Management System</title>
-    <link rel="stylesheet" href="css/notifications.css">
     <style>
         :root{--primary:#1565c0;--primary-dark:#0d47a1;--bg:#eef4fb;--card:#fff;--text:#1f2937;--muted:#607082;--line:#dbe6f2;}
         *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
@@ -58,7 +57,6 @@ $bookings = $db->fetchAll(
         <div class="topbar-inner">
             <div class="brand">Salvia Apartment<small>Visitor Parking</small></div>
             <div class="actions">
-                <?php require __DIR__ . '/app/Views/notifications/bell.php'; ?>
                 <a class="btn btn-light" href="owner_dashboard.php">Dashboard</a>
             </div>
         </div>

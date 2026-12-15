@@ -58,7 +58,7 @@ $bookings = $service->myBookings(Auth::id());
         <div class="page-head">
             <div>
                 <h2 class="page-title">My facility reservations</h2>
-                <p class="page-subtitle">Track approval status, review admin remarks, and cancel reservations when the facility policy allows.</p>
+                <p class="page-subtitle">Refresh this page to check the latest reservation status, review admin remarks, and cancel reservations when the facility policy allows.</p>
             </div>
             <a class="btn" href="facilities.php">New Reservation</a>
         </div>
@@ -103,7 +103,7 @@ $bookings = $service->myBookings(Auth::id());
 
                     <?php if (in_array($status, ['Pending', 'Approved'], true)): ?>
                         <?php if ($cancelCheck['allowed']): ?>
-                            <form method="post" action="my_facility_bookings.php" class="inline-form">
+                            <form method="post" action="my_facility_bookings.php" class="inline-form" onsubmit="return confirm('Cancel this reservation?');">
                                 <?php echo Csrf::field(); ?>
                                 <input type="hidden" name="action" value="cancel">
                                 <input type="hidden" name="booking_id" value="<?php echo (int) $booking['id']; ?>">

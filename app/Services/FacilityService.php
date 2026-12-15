@@ -1,6 +1,6 @@
 <?php
 
-final class FacilityService extends EventSubject
+final class FacilityService
 {
     public const STATUSES = ['Pending', 'Approved', 'Rejected', 'Cancelled'];
     public const BLOCKING_STATUSES = ['Pending', 'Approved'];
@@ -12,7 +12,6 @@ final class FacilityService extends EventSubject
     {
         $this->bookings = new FacilityBooking();
         $this->db = Database::getInstance();
-        $this->attachObserver(new NotificationObserver());
     }
 
     public static function statuses()
@@ -500,20 +499,6 @@ final class FacilityService extends EventSubject
             throw $e;
         }
 
-        $this->notifyObservers([
-            'type' => 'facility_booking_created',
-            'booking_id' => $bookingId,
-            'facility_id' => $facilityId,
-            'facility_name' => $facility['name'],
-            'owner_id' => $userId,
-            'booking_date' => $request['date'],
-            'start_time' => $request['start'],
-            'end_time' => $request['end'],
-            'guests' => $request['guests'],
-            'status' => 'Pending',
-            'timestamp' => date('Y-m-d H:i:s'),
-        ]);
-
         return $bookingId;
     }
 
@@ -540,22 +525,6 @@ final class FacilityService extends EventSubject
         if ($affected < 1) {
             throw new RuntimeException('This reservation was already processed. Refresh and try again.');
         }
-
-        $this->notifyObservers([
-            'type' => 'facility_booking_approved',
-            'booking_id' => (int) $bookingId,
-            'facility_id' => (int) $booking['facility_id'],
-            'facility_name' => $booking['facility_name'],
-            'owner_id' => (int) $booking['user_id'],
-            'actor_id' => (int) $adminId,
-            'actor_role' => 'admin',
-            'booking_date' => $booking['booking_date'],
-            'start_time' => $booking['start_time'],
-            'end_time' => $booking['end_time'],
-            'status' => 'Approved',
-            'remarks' => $remarks,
-            'timestamp' => date('Y-m-d H:i:s'),
-        ]);
 
         return $this->bookings->findBooking((int) $bookingId);
     }
@@ -587,22 +556,6 @@ final class FacilityService extends EventSubject
         if ($affected < 1) {
             throw new RuntimeException('This reservation was already processed. Refresh and try again.');
         }
-
-        $this->notifyObservers([
-            'type' => 'facility_booking_rejected',
-            'booking_id' => (int) $bookingId,
-            'facility_id' => (int) $booking['facility_id'],
-            'facility_name' => $booking['facility_name'],
-            'owner_id' => (int) $booking['user_id'],
-            'actor_id' => (int) $adminId,
-            'actor_role' => 'admin',
-            'booking_date' => $booking['booking_date'],
-            'start_time' => $booking['start_time'],
-            'end_time' => $booking['end_time'],
-            'status' => 'Rejected',
-            'remarks' => $remarks,
-            'timestamp' => date('Y-m-d H:i:s'),
-        ]);
 
         return $this->bookings->findBooking((int) $bookingId);
     }
@@ -677,22 +630,6 @@ final class FacilityService extends EventSubject
         if ($affected < 1) {
             throw new RuntimeException('This reservation was already processed. Refresh and try again.');
         }
-
-        $this->notifyObservers([
-            'type' => 'facility_booking_cancelled',
-            'booking_id' => (int) $bookingId,
-            'facility_id' => (int) $booking['facility_id'],
-            'facility_name' => $booking['facility_name'],
-            'owner_id' => (int) $userId,
-            'actor_id' => (int) $userId,
-            'actor_role' => 'owner',
-            'booking_date' => $booking['booking_date'],
-            'start_time' => $booking['start_time'],
-            'end_time' => $booking['end_time'],
-            'status' => 'Cancelled',
-            'reason' => $reason,
-            'timestamp' => date('Y-m-d H:i:s'),
-        ]);
 
         return $this->bookings->findBookingForOwner((int) $bookingId, (int) $userId);
     }

@@ -66,13 +66,13 @@ $pendingPayments = $db->fetchAll(
             margin: 0;
             display: flex;
             height: 100vh;
-            color: #e9599a;
+            color: #1565c0;
             backdrop-filter: blur(4px);
         }
 
         .sidebar {
             width: 250px;
-            background-color: #e9599a;
+            background-color: #1565c0;
             color: #fff;
             display: flex;
             flex-direction: column;
@@ -90,7 +90,7 @@ $pendingPayments = $db->fetchAll(
         }
 
         .sidebar a:hover {
-            background-color: #f5e5ab;
+            background-color: #e8f1fb;
         }
 
         .sidebar .logo {
@@ -126,7 +126,7 @@ $pendingPayments = $db->fetchAll(
         }
 
         .card {
-            background-color: #f5e5ab;
+            background-color: #e8f1fb;
             border-radius: 10px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             margin-bottom: 20px;
@@ -138,7 +138,7 @@ $pendingPayments = $db->fetchAll(
 
         .card h2 {
             margin-top: 0;
-            color: #e9599a;
+            color: #1565c0;
         }
 
         table {
@@ -155,7 +155,7 @@ $pendingPayments = $db->fetchAll(
         }
 
         th {
-            background-color: #e9599a;
+            background-color: #1565c0;
             color: white;
         }
 
@@ -173,7 +173,7 @@ $pendingPayments = $db->fetchAll(
         .button {
             display: inline-block;
             padding: 10px 20px;
-            background-color: #e9599a;
+            background-color: #1565c0;
             color: white;
             text-decoration: none;
             border-radius: 5px;
@@ -244,13 +244,13 @@ $pendingPayments = $db->fetchAll(
                                     <td><?php echo Response::e($payment['payment_date']); ?></td>
                                     <td><?php echo Response::e($payment['status']); ?></td>
                                     <td>
-                                        <form method="post" action="admin_payments.php">
+                                        <form method="post" action="admin_payments.php" onsubmit="return confirm('Mark this payment as paid?');">
                                             <?php echo Csrf::field(); ?>
                                             <input type="hidden" name="payment_id" value="<?php echo Response::e($payment['payment_id']); ?>">
                                             <input type="hidden" name="action" value="mark_paid">
                                             <button type="submit" class="button">Mark as Paid</button>
                                         </form>
-                                        <form method="post" action="admin_payments.php" style="display: inline-block;">
+                                        <form method="post" action="admin_payments.php" style="display: inline-block;" onsubmit="return confirm('Reject this payment?');">
                                             <?php echo Csrf::field(); ?>
                                             <input type="hidden" name="payment_id" value="<?php echo Response::e($payment['payment_id']); ?>">
                                             <input type="hidden" name="action" value="reject_payment">

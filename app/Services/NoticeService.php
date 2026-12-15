@@ -1,13 +1,12 @@
 <?php
 
-final class NoticeService extends EventSubject
+final class NoticeService
 {
     private $db;
 
     public function __construct()
     {
         $this->db = Database::getInstance();
-        $this->attachObserver(new NotificationObserver());
     }
 
     public function publish($title, $content)
@@ -43,14 +42,6 @@ final class NoticeService extends EventSubject
             $this->db->rollBack();
             throw $e;
         }
-
-        $this->notifyObservers([
-            'type' => 'notice_published',
-            'notice_id' => $noticeId,
-            'title' => $title,
-            'content' => $content,
-            'timestamp' => date('Y-m-d H:i:s'),
-        ]);
 
         return $noticeId;
     }

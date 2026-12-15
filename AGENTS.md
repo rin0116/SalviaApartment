@@ -5,7 +5,7 @@
 - PHP 8 MVC application for apartment management.
 - Entry pages live in the project root; shared code is under `app/`.
 - Database: MariaDB `salviaapartment`, accessed through the `Database` singleton.
-- UI uses the blue theme (`#1565c0`) for owner/staff pages and login; admin pages use the pink admin theme (`#e9599a` primary, `#c2185b` dark, cream `#f5e5ab` accents) via `css/admin-pink.css`.
+- UI uses the blue theme (`#1565c0`) across owner, staff, admin, and login pages. The legacy `css/admin-pink.css` filename remains for compatibility but its palette is blue.
 
 ## Commands
 
@@ -29,36 +29,28 @@
 ## Migrations
 
 - `database/migrations/001` through `003`: accounts, maintenance, facility booking.
-- `004_notifications.sql`: base notifications table.
+- `004_notifications.sql`: base notifications table (retained for existing data; notification feature disabled in application code).
 - `005`, `006`, `007`: Phase 4 maintenance and Phase 5 facility enhancements.
 - `008_remove_gym_and_pool_facilities.sql`: permanently removes Gym and Swimming Pool.
-- `009_notification_enhancements.sql`: notification deduplication and read tracking.
+- `009_notification_enhancements.sql`: notification deduplication and read tracking (retained for existing data).
 
 ## Phase Status
 
 - Phase 3 complete. Regression: 84 checks passed.
-- Phase 4 complete. Regression: 109 checks passed.
-- Phase 5 complete. Regression: 196 checks passed, including 11 concurrency checks.
-- Phase 6 complete. Regression: 114 checks passed.
-- Phase 7 in progress. UI refinement (blue `#1565c0` theme on owner/admin/staff dashboards, parking flow, login pages), security fixes (CSRF on remaining POST forms, secured profile pages, retired legacy endpoints), and regression verification. Combined Phase 3-6 regression: 503 checks passed.
+- Phase 4 complete. Regression: 107 checks passed.
+- Phase 5 complete. Regression: 193 checks passed, including 11 concurrency checks.
+- Proposal alignment: 46 checks passed. The system implements only MVC and Singleton patterns. Notification/observer features are disabled in application code; database tables and existing records are preserved.
 
-### Phase 6 Observer/Notification Design
+## Approved Scope
 
-- `ObserverInterface` defines `update(array $event)`.
-- `EventSubject` provides observer attach/detach and safe dispatch.
-- `MaintenanceService`, `FacilityService`, and `NoticeService` extend `EventSubject`.
-- `NotificationObserver` maps domain events to notifications.
-- Services auto-attach `NotificationObserver`.
-- Legacy observer hooks and callables remain supported.
-- Observer failures are logged and do not roll back core operations.
-- Notifications use a unique dedupe key and owner-scoped reads.
-- Notices notify owners and staff, not admin.
+- Existing improved modules: User and Staff Management, Parking Management, Maintenance Request Management, Payment Management, Notice Management, Admin and Staff Dashboard.
+- New modules: Maintenance Tracking Timeline and Facility Booking.
+- Facility status is checked manually on `my_facility_bookings.php`; no notification, popup, email, or SMS delivery is performed.
 
 ## Test Coverage
 
-- Phase 6 service tests: `phase6_test.php` (64 checks).
-- Phase 6 rendering tests: `phase6_render.php` (27 checks).
-- Phase 6 end-to-end tests: `phase6_e2e.php` (23 checks).
+- Phase 6 notification tests are not run because that behavior is outside the approved proposal.
+- Proposal alignment tests: `proposal_alignment.php` (46 checks).
 - Phase 5 tests: `phase5_test.php`, `phase5_render.php`, `phase5_e2e.php`, `phase5_concurrency.php`.
 - Phase 4 tests: `phase4_test.php`, `phase4_render.php`, `phase4_e2e.php`.
 - Phase 3 tests: `phase3_test.php`, `render_all.php`, `page_flow_test.php`, `staff_e2e.php`, `payment_e2e.php`, `parking_e2e.php`.

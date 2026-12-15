@@ -11,7 +11,7 @@ $stats = [
     'owners' => (int) ($db->fetchOne("SELECT COUNT(*) AS c FROM users WHERE user_type='owner'")['c'] ?? 0),
     'pending_maintenance' => (int) ($db->fetchOne("SELECT COUNT(*) AS c FROM maintenance_requests WHERE status <> 'Completed'")['c'] ?? 0),
     'pending_bookings' => (int) ($db->fetchOne("SELECT COUNT(*) AS c FROM facility_bookings WHERE status='Pending'")['c'] ?? 0),
-    'unread' => (new NotificationService())->unreadCount(Auth::id()),
+
 ];
 ?>
 <!DOCTYPE html>
@@ -20,11 +20,10 @@ $stats = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Salvia Apartment Management System</title>
-    <link rel="stylesheet" href="css/notifications.css">
     <link rel="stylesheet" href="css/admin-pink.css">
     <style>
         :root{--primary:#1565c0;--primary-dark:#0d47a1;--bg:#eef4fb;--card:#fff;--text:#1f2937;--muted:#607082;--line:#dbe6f2;}
-        *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+        *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(rgba(238,244,251,.9),rgba(238,244,251,.9)),url('img/apartment2.jpg') no-repeat center center fixed;background-size:cover;color:var(--text);min-height:100vh;display:flex}
         .sidebar{width:260px;background:linear-gradient(180deg,var(--primary-dark),var(--primary));color:#fff;padding:24px 0;position:fixed;min-height:100vh;box-shadow:2px 0 14px rgba(13,71,161,.15)}
         .logo{padding:0 22px 18px;font-size:1.35rem;font-weight:700;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px}
         .sidebar a.nav-link{display:block;color:#fff;text-decoration:none;padding:12px 22px;font-weight:600}
@@ -33,7 +32,7 @@ $stats = [
         .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
         .eyebrow{color:var(--primary);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
         h1{margin:0;color:#123b6d;font-size:30px} .date{color:var(--muted);margin-top:6px}
-        .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+        .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
         .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(13,71,161,.06)}
         .stat .label{color:var(--muted);font-size:13px;font-weight:700} .stat .value{font-size:30px;color:var(--primary-dark);font-weight:700;margin-top:8px}
         .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -48,7 +47,7 @@ $stats = [
 <body>
     <aside class="sidebar">
         <div class="logo">Salvia Admin</div>
-        <?php require __DIR__ . '/app/Views/notifications/bell.php'; ?>
+
         <?php require __DIR__ . '/app/Views/admin/sidebar.php'; ?>
     </aside>
     <main>
@@ -64,7 +63,7 @@ $stats = [
             <div class="stat"><div class="label">Owners</div><div class="value"><?php echo $stats['owners']; ?></div></div>
             <div class="stat"><div class="label">Open Maintenance</div><div class="value"><?php echo $stats['pending_maintenance']; ?></div></div>
             <div class="stat"><div class="label">Pending Reservations</div><div class="value"><?php echo $stats['pending_bookings']; ?></div></div>
-            <div class="stat"><div class="label">Unread Notifications</div><div class="value"><?php echo $stats['unread']; ?></div></div>
+
         </section>
 
         <section class="grid">
@@ -73,7 +72,7 @@ $stats = [
             <div class="card"><h3>Facility Reservations</h3><p>Configure facilities and approve or reject owner reservation requests.</p><a class="btn" href="facility_reservations.php">Open Reservations</a></div>
             <div class="card"><h3>Owner Payments</h3><p>Track monthly payments, confirm receipts, and follow up on dues.</p><a class="btn" href="owner_payments.php">Open Payments</a></div>
             <div class="card"><h3>Owners & Staff</h3><p>Maintain account records and keep resident/staff information up to date.</p><a class="btn" href="owner_management.php">Manage Owners</a></div>
-            <div class="card"><h3>Notices</h3><p>Publish community notices that notify owners and staff.</p><a class="btn" href="update_notices.php">Manage Notices</a></div>
+            <div class="card"><h3>Notices</h3><p>Publish community notices for owners and staff.</p><a class="btn" href="update_notices.php">Manage Notices</a></div>
         </section>
     </main>
 </body>

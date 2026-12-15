@@ -152,7 +152,7 @@ $flashes = Response::consumeFlashes();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Owner Payments - Salvia Apartment Management System</title>
     <style>
-        :root{--pink:#e9599a;--pink-dark:#c2185b;--pink-deep:#ad1457;--pink-bg:#fdf1f6;--pink-line:#f3c3d8;--pink-soft:#fce4ef;--cream:#f5e5ab;--ink:#3d2430;--muted:#96607a;}
+        :root{--pink:#1565c0;--pink-dark:#0d47a1;--pink-deep:#0b3d80;--pink-bg:#eef4fb;--pink-line:#dbe6f2;--pink-soft:#e8f1fb;--cream:#e8f1fb;--ink:#1f2937;--muted:#607082;}
         *{box-sizing:border-box}
         body{margin:0;font-family:Arial,sans-serif;background:var(--pink-bg);color:var(--ink);min-height:100vh;display:flex}
         .sidebar{width:250px;flex:0 0 250px;background:linear-gradient(180deg,var(--pink-dark),var(--pink));color:#fff;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;padding:22px 0;overflow-y:auto;box-shadow:2px 0 18px rgba(194,24,91,.22)}
@@ -169,19 +169,19 @@ $flashes = Response::consumeFlashes();
         .card{background:#fff;border:1px solid var(--pink-line);border-radius:16px;box-shadow:0 8px 24px rgba(194,24,91,.10);padding:24px;margin-bottom:22px}
         .card h2{margin:0 0 16px;color:var(--pink-dark);font-size:20px}
         .toolbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-        .toolbar label{display:block;font-size:13px;font-weight:700;color:#7a2348;margin-bottom:6px}
-        select{padding:10px 12px;border:1px solid #e9a9c6;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+        .toolbar label{display:block;font-size:13px;font-weight:700;color:#123b6d;margin-bottom:6px}
+        select{padding:10px 12px;border:1px solid #c9d9ea;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
         select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(233,89,154,.18)}
         .btn{display:inline-block;background:var(--pink);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
         .btn:hover{background:var(--pink-dark)}
         .btn-ghost{background:var(--pink-soft);color:var(--pink-deep);border:1px solid var(--pink-line)}
-        .btn-ghost:hover{background:#fbd6e6}
+        .btn-ghost:hover{background:#d7e8fb}
         .btn-sm{padding:8px 13px;font-size:13px;border-radius:8px}
         .table-wrap{overflow-x:auto}
         table{width:100%;border-collapse:collapse;font-size:14px}
         th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--pink-line);white-space:nowrap}
-        th{background:var(--cream);color:#7a2348;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-        tr:hover td{background:#fff5f9}
+        th{background:var(--cream);color:#123b6d;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+        tr:hover td{background:#f8fbff}
         .empty-row td{text-align:center;color:var(--muted);padding:18px}
         .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
         .actions form{margin:0}

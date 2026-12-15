@@ -55,7 +55,7 @@ if (!$payment) {
         table { width: 100%; border-collapse: collapse; }
         table th, table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
         table th { background-color: #0d47a1; color: white; }
-        .flash { margin-top: 15px; padding: 10px; border-radius: 4px; background: #f5e5ab; }
+        .flash { margin-top: 15px; padding: 10px; border-radius: 4px; background: #e8f1fb; }
     </style>
 </head>
 <body>

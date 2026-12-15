@@ -1,6 +1,6 @@
 <?php
 
-final class MaintenanceService extends EventSubject
+final class MaintenanceService
 {
     public const STATUSES = ['Pending', 'Assigned', 'In Progress', 'Completed'];
 
@@ -11,7 +11,6 @@ final class MaintenanceService extends EventSubject
     {
         $this->requests = new MaintenanceRequest();
         $this->db = Database::getInstance();
-        $this->attachObserver(new NotificationObserver());
     }
 
     public static function statuses()
@@ -126,7 +125,7 @@ final class MaintenanceService extends EventSubject
 
         try {
             $requestId = $this->requests->create($userId, $houseUnit, $description, $priority, $status, $imagePath);
-            $historyId = $this->logInitialStatus(
+            $this->logInitialStatus(
                 $requestId,
                 $status,
                 $actorId === null ? null : (int) $actorId,
@@ -137,18 +136,6 @@ final class MaintenanceService extends EventSubject
             $this->db->rollBack();
             throw $e;
         }
-
-        $this->notifyObservers([
-            'type' => 'maintenance_created',
-            'request_id' => $requestId,
-            'history_id' => $historyId,
-            'owner_id' => $userId,
-            'actor_id' => $actorId === null ? null : (int) $actorId,
-            'actor_role' => $actorRole,
-            'priority' => $priority,
-            'status' => $status,
-            'timestamp' => date('Y-m-d H:i:s'),
-        ]);
 
         return $requestId;
     }
@@ -223,11 +210,6 @@ final class MaintenanceService extends EventSubject
             throw new InvalidArgumentException('No changes to record.');
         }
 
-        $initialOwnerId = (int) $request['user_id'];
-        $statusHistoryId = 0;
-        $assignmentHistoryId = 0;
-        $remarkHistoryId = 0;
-
         $this->db->begin();
 
         try {
@@ -244,7 +226,7 @@ final class MaintenanceService extends EventSubject
             }
 
             if ($statusChanged) {
-                $statusHistoryId = (int) $this->requests->addHistory(
+                $this->requests->addHistory(
                     $requestId,
                     'status',
                     $currentStatus,
@@ -261,7 +243,7 @@ final class MaintenanceService extends EventSubject
                     $assignmentRemarks .= ': ' . $remarks;
                 }
 
-                $assignmentHistoryId = (int) $this->requests->addHistory(
+                $this->requests->addHistory(
                     $requestId,
                     'assignment',
                     $statusChanged ? $targetStatus : $currentStatus,
@@ -270,7 +252,7 @@ final class MaintenanceService extends EventSubject
                     (int) $actorId
                 );
             } elseif ($remarkOnly) {
-                $remarkHistoryId = (int) $this->requests->addHistory(
+                $this->requests->addHistory(
                     $requestId,
                     'remark',
                     $currentStatus,
@@ -285,25 +267,6 @@ final class MaintenanceService extends EventSubject
             $this->db->rollBack();
             throw $e;
         }
-
-        $this->notifyObservers([
-            'type' => 'maintenance_progress',
-            'request_id' => $requestId,
-            'owner_id' => $initialOwnerId,
-            'actor_id' => (int) $actorId,
-            'actor_role' => $actorRole,
-            'from_status' => $currentStatus,
-            'to_status' => $targetStatus !== null ? $targetStatus : $currentStatus,
-            'assigned_staff_id' => $assignmentChanged ? $newAssigned : $currentAssigned,
-            'assigned_staff_name' => $assignedStaff ? $assignedStaff['full_name'] : null,
-            'remarks' => $remarks,
-            'status_changed' => $statusChanged,
-            'assignment_changed' => $assignmentChanged,
-            'status_history_id' => $statusHistoryId,
-            'assignment_history_id' => $assignmentHistoryId,
-            'remark_history_id' => $remarkHistoryId,
-            'timestamp' => date('Y-m-d H:i:s'),
-        ]);
 
         return $this->requests->find($requestId);
     }
